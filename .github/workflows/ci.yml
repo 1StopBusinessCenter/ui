@@ -1,0 +1,36 @@
+name: UI library
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm format:check && pnpm check && pnpm test
+      - run: pnpm build && pnpm build-storybook
+      - run: pnpm test:e2e
+      - run: pnpm test:consumer
+      - run: pnpm test:storybook
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-evidence
+          path: |
+            playwright-report
+            test-results
+            storybook-static
+          retention-days: 14

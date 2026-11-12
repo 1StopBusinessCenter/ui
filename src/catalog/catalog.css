@@ -1,0 +1,4 @@
+@import '@fontsource-variable/noto-sans-jp';
+@import 'tailwindcss';
+@import '../lib/styles/theme.css';
+@source './';

@@ -1,0 +1,15 @@
+<!-- Adapted from upstream/docs/input-otp.md; MIT, see THIRD_PARTY_NOTICES.md. -->
+<script lang="ts">
+	import * as InputOTP from '#lib/components/ui/input-otp/index.js';
+	let value = $state('123456');
+</script>
+
+<InputOTP.Root aria-label="Verification code" maxlength={6} bind:value>
+	{#snippet children({ cells })}
+		<InputOTP.Group>
+			{#each cells as cell (cell)}
+				<InputOTP.Slot {cell} />
+			{/each}
+		</InputOTP.Group>
+	{/snippet}
+</InputOTP.Root>

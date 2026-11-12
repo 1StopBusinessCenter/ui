@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+.svelte-kit
+storybook-static
+upstream
+pnpm-lock.yaml
+test-results
+playwright-report
+artifacts
+src/lib/styles/theme.css
+src/lib/styles/primitives.css

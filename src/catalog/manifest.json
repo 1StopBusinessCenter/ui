@@ -1,0 +1,471 @@
+[
+	{
+		"name": "accordion",
+		"title": "Accordion",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/accordion",
+		"figma": null
+	},
+	{
+		"name": "alert",
+		"title": "Alert",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/alert",
+		"figma": null
+	},
+	{
+		"name": "alert-dialog",
+		"title": "Alert Dialog",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/alert-dialog",
+		"figma": null
+	},
+	{
+		"name": "aspect-ratio",
+		"title": "Aspect Ratio",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/aspect-ratio",
+		"figma": null
+	},
+	{
+		"name": "attachment",
+		"title": "Attachment",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/attachment",
+		"figma": null
+	},
+	{
+		"name": "avatar",
+		"title": "Avatar",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/avatar",
+		"figma": null
+	},
+	{
+		"name": "badge",
+		"title": "Badge",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/badge",
+		"figma": null
+	},
+	{
+		"name": "breadcrumb",
+		"title": "Breadcrumb",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/breadcrumb",
+		"figma": null
+	},
+	{
+		"name": "bubble",
+		"title": "Bubble",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/bubble",
+		"figma": null
+	},
+	{
+		"name": "button",
+		"title": "Button",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/button",
+		"figma": null
+	},
+	{
+		"name": "button-group",
+		"title": "Button Group",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/button-group",
+		"figma": null
+	},
+	{
+		"name": "calendar",
+		"title": "Calendar",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/calendar",
+		"figma": null
+	},
+	{
+		"name": "card",
+		"title": "Card",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/card",
+		"figma": null
+	},
+	{
+		"name": "carousel",
+		"title": "Carousel",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/carousel",
+		"figma": null
+	},
+	{
+		"name": "chart",
+		"title": "Chart",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/chart",
+		"figma": null
+	},
+	{
+		"name": "checkbox",
+		"title": "Checkbox",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/checkbox",
+		"figma": null
+	},
+	{
+		"name": "code-block",
+		"title": "Code Block",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/code-block",
+		"figma": null
+	},
+	{
+		"name": "collapsible",
+		"title": "Collapsible",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/collapsible",
+		"figma": null
+	},
+	{
+		"name": "combobox",
+		"title": "Combobox",
+		"kind": "recipe",
+		"docs": "https://shadcn-svelte.com/docs/components/combobox",
+		"figma": null
+	},
+	{
+		"name": "command",
+		"title": "Command",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/command",
+		"figma": null
+	},
+	{
+		"name": "context-menu",
+		"title": "Context Menu",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/context-menu",
+		"figma": null
+	},
+	{
+		"name": "data-table",
+		"title": "Data Table",
+		"kind": "recipe",
+		"docs": "https://shadcn-svelte.com/docs/components/data-table",
+		"figma": null
+	},
+	{
+		"name": "date-picker",
+		"title": "Date Picker",
+		"kind": "recipe",
+		"docs": "https://shadcn-svelte.com/docs/components/date-picker",
+		"figma": null
+	},
+	{
+		"name": "dialog",
+		"title": "Dialog",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/dialog",
+		"figma": null
+	},
+	{
+		"name": "drawer",
+		"title": "Drawer",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/drawer",
+		"figma": null
+	},
+	{
+		"name": "dropdown-menu",
+		"title": "Dropdown Menu",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/dropdown-menu",
+		"figma": null
+	},
+	{
+		"name": "empty",
+		"title": "Empty",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/empty",
+		"figma": null
+	},
+	{
+		"name": "field",
+		"title": "Field",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/field",
+		"figma": null
+	},
+	{
+		"name": "form",
+		"title": "Form",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/forms",
+		"figma": null
+	},
+	{
+		"name": "hover-card",
+		"title": "Hover Card",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/hover-card",
+		"figma": null
+	},
+	{
+		"name": "input",
+		"title": "Input",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/input",
+		"figma": null
+	},
+	{
+		"name": "input-group",
+		"title": "Input Group",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/input-group",
+		"figma": null
+	},
+	{
+		"name": "input-otp",
+		"title": "Input Otp",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/input-otp",
+		"figma": null
+	},
+	{
+		"name": "item",
+		"title": "Item",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/item",
+		"figma": null
+	},
+	{
+		"name": "kbd",
+		"title": "Kbd",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/kbd",
+		"figma": null
+	},
+	{
+		"name": "label",
+		"title": "Label",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/label",
+		"figma": null
+	},
+	{
+		"name": "marker",
+		"title": "Marker",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/marker",
+		"figma": null
+	},
+	{
+		"name": "menubar",
+		"title": "Menubar",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/menubar",
+		"figma": null
+	},
+	{
+		"name": "message",
+		"title": "Message",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/message",
+		"figma": null
+	},
+	{
+		"name": "message-scroller",
+		"title": "Message Scroller",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/message-scroller",
+		"figma": null
+	},
+	{
+		"name": "native-select",
+		"title": "Native Select",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/native-select",
+		"figma": null
+	},
+	{
+		"name": "navigation-menu",
+		"title": "Navigation Menu",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/navigation-menu",
+		"figma": null
+	},
+	{
+		"name": "pagination",
+		"title": "Pagination",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/pagination",
+		"figma": null
+	},
+	{
+		"name": "popover",
+		"title": "Popover",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/popover",
+		"figma": null
+	},
+	{
+		"name": "progress",
+		"title": "Progress",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/progress",
+		"figma": null
+	},
+	{
+		"name": "questionnaire",
+		"title": "Questionnaire",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/questionnaire",
+		"figma": null
+	},
+	{
+		"name": "radio-group",
+		"title": "Radio Group",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/radio-group",
+		"figma": null
+	},
+	{
+		"name": "range-calendar",
+		"title": "Range Calendar",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/range-calendar",
+		"figma": null
+	},
+	{
+		"name": "resizable",
+		"title": "Resizable",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/resizable",
+		"figma": null
+	},
+	{
+		"name": "scroll-area",
+		"title": "Scroll Area",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/scroll-area",
+		"figma": null
+	},
+	{
+		"name": "select",
+		"title": "Select",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/select",
+		"figma": null
+	},
+	{
+		"name": "separator",
+		"title": "Separator",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/separator",
+		"figma": null
+	},
+	{
+		"name": "sheet",
+		"title": "Sheet",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/sheet",
+		"figma": null
+	},
+	{
+		"name": "sidebar",
+		"title": "Sidebar",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/sidebar",
+		"figma": null
+	},
+	{
+		"name": "skeleton",
+		"title": "Skeleton",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/skeleton",
+		"figma": null
+	},
+	{
+		"name": "slider",
+		"title": "Slider",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/slider",
+		"figma": null
+	},
+	{
+		"name": "sonner",
+		"title": "Sonner",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/sonner",
+		"figma": null
+	},
+	{
+		"name": "spinner",
+		"title": "Spinner",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/spinner",
+		"figma": null
+	},
+	{
+		"name": "switch",
+		"title": "Switch",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/switch",
+		"figma": null
+	},
+	{
+		"name": "table",
+		"title": "Table",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/table",
+		"figma": null
+	},
+	{
+		"name": "tabs",
+		"title": "Tabs",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/tabs",
+		"figma": null
+	},
+	{
+		"name": "textarea",
+		"title": "Textarea",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/textarea",
+		"figma": null
+	},
+	{
+		"name": "toggle",
+		"title": "Toggle",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/toggle",
+		"figma": null
+	},
+	{
+		"name": "toggle-group",
+		"title": "Toggle Group",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/toggle-group",
+		"figma": null
+	},
+	{
+		"name": "tooltip",
+		"title": "Tooltip",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/tooltip",
+		"figma": null
+	},
+	{
+		"name": "trace",
+		"title": "Trace",
+		"kind": "component",
+		"docs": "https://shadcn-svelte.com/docs/components/trace",
+		"figma": null
+	},
+	{
+		"name": "typography",
+		"title": "Typography",
+		"kind": "recipe",
+		"docs": "https://shadcn-svelte.com/docs/components/typography",
+		"figma": null
+	}
+]

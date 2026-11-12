@@ -1,0 +1,2 @@
+# Preserve the pinned upstream Markdown snapshots, including their hard breaks.
+upstream/docs/*.md whitespace=-blank-at-eol
