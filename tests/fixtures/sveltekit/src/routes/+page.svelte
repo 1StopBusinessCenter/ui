@@ -8,7 +8,10 @@
 	<Sidebar.Root collapsible="icon">
 		<Sidebar.Menu>
 			<Sidebar.MenuItem>
-				<Sidebar.MenuButton tooltipContent="顧客管理" tooltipContentProps={{ forceMount: true }}>
+				<Sidebar.MenuButton
+					tooltipContent="顧客管理"
+					tooltipContentProps={{ forceMount: true, escapeKeydownBehavior: 'defer-otherwise-close' }}
+				>
 					顧客
 				</Sidebar.MenuButton>
 			</Sidebar.MenuItem>

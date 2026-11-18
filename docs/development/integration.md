@@ -36,6 +36,8 @@ pnpm add /absolute/path/to/1sbc-ui-1.0.0.tgz
 
 Viteのローカルリンク環境に多重runtimeが発生する場合は`resolve.dedupe: ['svelte', 'bits-ui']`を設定する。
 
+Sidebarのメニューツールチップを使う場合、`tooltipContentProps`の`escapeKeydownBehavior: 'defer-otherwise-close'`で、モバイルのシートをEscapeで閉じる操作を優先できる。
+
 ## 実checkoutの確認結果
 
 - 1sbc.com: ルートはAstro / Svelte islands。`apps/portal`はKit 3、`apps/ai-accounting`はKit 2。全てLuma/Lucide、テーマはルートsrc/styles/layout.cssと各アプリのsrc/routes/layout.css。appsはルートpnpm-workspace.yamlのpackagesとしてまだ登録されていないため、既存の別lockfile構成を無視してworkspace:*に置き換えない。

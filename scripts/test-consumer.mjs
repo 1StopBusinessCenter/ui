@@ -120,11 +120,11 @@ try {
 				const mobileMenu = page.getByRole('dialog', { name: 'Sidebar' });
 				await expect(mobileMenu).toBeVisible();
 				await expect(mobileMenu).toHaveAccessibleDescription('Displays the mobile sidebar.');
-				await page.keyboard.press('Escape');
-				await expect(mobileMenu).toBeHidden();
-				await page.getByRole('button', { name: 'Toggle Sidebar' }).click();
 				await mobileMenu.getByRole('button', { name: '顧客', exact: true }).hover();
 				await expect(sidebarTooltip).toHaveAttribute('hidden');
+				await expect(sidebarTooltip).toBeHidden();
+				await page.keyboard.press('Escape');
+				await expect(mobileMenu).toBeHidden();
 			}
 			assert.deepEqual(errors, []);
 			console.log(
