@@ -12,6 +12,6 @@
 
 Changesetsを導入している。変更を`pnpm changeset`で記録し、Props/exportsの破壊的変更はmajor、互換機能はminor、修正はpatch。0.x期はminorに破壊的変更を含める場合も変更点と移行手順を明記する。見た目の変更もスクリーンショットと消費アプリへの影響を書く。
 
-配布物は`pnpm pack`で作る。publish前に全チェック、利用者側tarball試験、ライセンス表記、versionとchangelogを確認する。現在はpackage.jsonのprivate:trueによりpublishをブロックする。registryと管理者・認証・公開運用を決めてから解除する。現在の@1sbc/uiはローカル配布名で、公開先registryは未設定。npmではscopeの管理権限を確認し、GitHub Packagesを使う場合はGitHub organizationに一致するscope名へ調整する。
+CIを通過したmainのコミットを指定し、バージョンに対応するタグでGitHub Releaseを作る。変更点、利用アプリへの影響、ライセンス表記を確認する。社内配布にはReleaseのソースを使う。`pnpm pack` はローカルの消費側検証に使い、`private: true` でレジストリへの誤公開を防ぐ。
 
-GitHub Actionsはチェックと静的成果物の生成までを行い、自動公開・自動デプロイは行わない。既存1sbc.com/ERPへの導入は各アプリのPRでversionを更新し、実画面の確認後に段階的に行う。rollbackは以前のpackage versionとthemeの組み合わせへ戻す。
+利用側は各アプリのPRでReleaseタグ、コミット、取り込んだソースを一緒に更新する。画面と操作を確認してから反映し、戻すときはそのPRをrevertする。[導入手順](integration.md) を参照。
