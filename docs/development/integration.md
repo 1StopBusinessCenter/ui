@@ -11,7 +11,7 @@ ERPでは既存のimportを維持してプリミティブから移す。[ERPの�
 pnpm build:package
 pnpm pack --pack-destination artifacts
 # 消費するアプリのディレクトリで、作成されたtgzの実パスを指定
-pnpm add /absolute/path/to/1sbc-ui-0.1.0.tgz
+pnpm add /absolute/path/to/1sbc-ui-1.0.0.tgz
 ```
 
 パッケージ形式のSSRやCSS検証にはローカルtarballを使う。社内配布にnpmレジストリへの登録は不要。

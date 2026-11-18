@@ -47,6 +47,7 @@ try {
 			'layerchart',
 			'embla-carousel-svelte',
 			'formsnap',
+			'mode-watcher',
 			'sveltekit-superforms',
 			'shiki'
 		])
@@ -115,14 +116,15 @@ try {
 				await expect(sidebarTooltip).toBeVisible();
 				await expect(sidebarTooltip).toHaveText('顧客管理');
 				await page.setViewportSize({ width: 390, height: 844 });
-				await page.getByRole('button', { name: '業務メニューを開閉' }).click();
-				const mobileMenu = page.getByRole('dialog', { name: '業務メニュー' });
+				await page.getByRole('button', { name: 'Toggle Sidebar' }).click();
+				const mobileMenu = page.getByRole('dialog', { name: 'Sidebar' });
 				await expect(mobileMenu).toBeVisible();
-				await expect(mobileMenu).toHaveAccessibleDescription('業務を選択');
-				await mobileMenu.getByRole('button', { name: '顧客', exact: true }).hover();
-				await expect(sidebarTooltip).toHaveCount(0);
+				await expect(mobileMenu).toHaveAccessibleDescription('Displays the mobile sidebar.');
 				await page.keyboard.press('Escape');
 				await expect(mobileMenu).toBeHidden();
+				await page.getByRole('button', { name: 'Toggle Sidebar' }).click();
+				await mobileMenu.getByRole('button', { name: '顧客', exact: true }).hover();
+				await expect(sidebarTooltip).toHaveAttribute('hidden');
 			}
 			assert.deepEqual(errors, []);
 			console.log(

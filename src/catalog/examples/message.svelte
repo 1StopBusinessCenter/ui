@@ -61,7 +61,7 @@
 				</Bubble.Root>
 				<Bubble.Root variant="muted">
 					<Bubble.Content>Alright, let me take a look.</Bubble.Content>
-					<Bubble.Reactions aria-label="Reactions: thumbs up">
+					<Bubble.Reactions role="img" aria-label="Reactions: thumbs up">
 						<span></span>
 					</Bubble.Reactions>
 				</Bubble.Root>

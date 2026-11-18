@@ -8,6 +8,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
+    container: mcr.microsoft.com/playwright:v1.65.0-noble
     timeout-minutes: 25
     env:
       ASTRO_TELEMETRY_DISABLED: '1'
@@ -19,7 +20,7 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm exec playwright install chromium
       - run: pnpm format:check && pnpm check && pnpm test
       - run: pnpm build && pnpm build-storybook
       - run: pnpm test:e2e

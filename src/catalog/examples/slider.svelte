@@ -4,11 +4,4 @@
 	let value = $state(75);
 </script>
 
-<Slider
-	thumbLabel="Volume"
-	type="single"
-	bind:value
-	max={100}
-	step={1}
-	class="mx-auto w-full max-w-xs"
-/>
+<Slider type="single" bind:value max={100} step={1} class="mx-auto w-full max-w-xs" />

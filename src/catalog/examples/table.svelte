@@ -47,7 +47,7 @@
 	];
 </script>
 
-<Table.Root>
+<Table.Root tabindex={0}>
 	<Table.Caption>A list of your recent invoices.</Table.Caption>
 	<Table.Header>
 		<Table.Row>

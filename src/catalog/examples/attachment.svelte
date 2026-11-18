@@ -27,7 +27,7 @@
 </script>
 
 <div class="mx-auto flex w-full max-w-sm flex-col gap-3 py-12">
-	<Attachment.Group>
+	<Attachment.Group role="region" aria-label="Attachments" tabindex={0}>
 		{#each images as image (image.name)}
 			<Attachment.Root orientation="vertical">
 				<Attachment.Media variant="image">

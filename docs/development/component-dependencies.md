@@ -39,7 +39,7 @@ Svelte/Bits UI/Tailwindは共通peer。以下は部品を利用するアプリ�
 | sheet            | @internationalized/date@^3.12.0                               |
 | sidebar          | @internationalized/date@^3.12.0                               |
 | slider           | @internationalized/date@^3.12.0                               |
-| sonner           | svelte-sonner@^1.2.0                                          |
+| sonner           | mode-watcher@^1.1.0, svelte-sonner@^1.2.0                     |
 | switch           | @internationalized/date@^3.12.0                               |
 | tabs             | @internationalized/date@^3.12.0                               |
 | toggle-group     | @internationalized/date@^3.12.0                               |
