@@ -39,4 +39,4 @@ pnpm test:e2e
 pnpm test:consumer
 ```
 
-ライブラリはローカル作成済みです。npm/GitHub Packagesへの公開、既存アプリの移行は別工程です。Formは任意のSvelteKit連携。他の部品からは読み込まれません。
+社内アプリにはGitHub Releaseのタグとコミットを固定してソースを取り込みます。既存の `@1sbc/ui` パッケージ形式はローカルの消費側検証に使います。Formは任意のSvelteKit連携です。
