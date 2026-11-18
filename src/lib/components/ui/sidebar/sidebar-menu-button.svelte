@@ -85,17 +85,14 @@
 				{@render Button({ props })}
 			{/snippet}
 		</Tooltip.Trigger>
-		<Tooltip.Content
-			side="right"
-			align="center"
-			hidden={sidebar.state !== 'collapsed' || sidebar.isMobile}
-			{...tooltipContentProps}
-		>
-			{#if typeof tooltipContent === 'string'}
-				{tooltipContent}
-			{:else if tooltipContent}
-				{@render tooltipContent()}
-			{/if}
-		</Tooltip.Content>
+		{#if sidebar.state === 'collapsed' && !sidebar.isMobile}
+			<Tooltip.Content side="right" align="center" {...tooltipContentProps}>
+				{#if typeof tooltipContent === 'string'}
+					{tooltipContent}
+				{:else if tooltipContent}
+					{@render tooltipContent()}
+				{/if}
+			</Tooltip.Content>
+		{/if}
 	</Tooltip.Root>
 {/if}

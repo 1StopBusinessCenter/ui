@@ -26,4 +26,6 @@ Svelte、Bits UI、Tailwindはpeer。文脈を共有するSvelte/Bits UIの多�
 
 Table.Rootの`scrollAreaLabel`とAttachment.Groupの`aria-label`でスクロール領域名をローカライズする。
 
+Sidebar.Rootの `mobileTitle`／`mobileDescription` とSidebar.Triggerの `label` で表示先の言語を指定できる。メニューのツールチップはデスクトップでサイドバーを折りたたんだ時に表示する。
+
 Sliderの`thumbLabel`は文字列または`(index) => string`。範囲入力では各つまみに異なる意味の名前を渡す。全Propsを独自ラッパーで再定義しない。アプリ固有のDatePicker・SelectControl等はアプリ側で合成し、複数アプリで必要なものを個別に昇格させる。
