@@ -108,6 +108,22 @@ try {
 				.evaluate((el) => getComputedStyle(el).getPropertyValue('--primary').trim());
 			assert.equal(inherited, tokens.erp.dark.primary.$value.hex);
 			await page.keyboard.press('Escape');
+			if (framework === 'sveltekit') {
+				await expect(page.getByRole('dialog')).toBeHidden();
+				await page.getByRole('button', { name: '顧客', exact: true }).hover();
+				const sidebarTooltip = page.locator('[data-slot="tooltip-content"]');
+				await expect(sidebarTooltip).toBeVisible();
+				await expect(sidebarTooltip).toHaveText('顧客管理');
+				await page.setViewportSize({ width: 390, height: 844 });
+				await page.getByRole('button', { name: '業務メニューを開閉' }).click();
+				const mobileMenu = page.getByRole('dialog', { name: '業務メニュー' });
+				await expect(mobileMenu).toBeVisible();
+				await expect(mobileMenu).toHaveAccessibleDescription('業務を選択');
+				await mobileMenu.getByRole('button', { name: '顧客', exact: true }).hover();
+				await expect(sidebarTooltip).toHaveCount(0);
+				await page.keyboard.press('Escape');
+				await expect(mobileMenu).toBeHidden();
+			}
 			assert.deepEqual(errors, []);
 			console.log(
 				`${framework}: packed dependency, SSR, hydration, CSS scanning and portaled theme passed.`
