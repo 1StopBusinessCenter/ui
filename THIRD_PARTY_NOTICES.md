@@ -1,6 +1,6 @@
 # Third-party notices
 
-Components under `src/lib/components/ui`, upstream utility CSS, and examples are derived from [shadcn-svelte](https://github.com/huntabyte/shadcn-svelte), Luma style. Modifications include company tokens, package-relative imports, local fixtures and accessibility improvements. The registry snapshot is in `upstream/luma`; see `upstream/lock.json` for hashes.
+Components under `src/lib/components/ui`, upstream utility CSS, and examples are derived from [shadcn-svelte](https://github.com/huntabyte/shadcn-svelte), Luma style. The library adds brand color tokens and uses package-relative imports. The registry snapshot is in `upstream/luma`; see `upstream/lock.json` for hashes.
 
 MIT License
 
@@ -28,4 +28,4 @@ SOFTWARE.
 
 Dependencies retain their own licenses; see the package manager lockfile.
 
-The catalogue and Storybook self-host Noto Sans JP Variable from @fontsource-variable/noto-sans-jp. Its font license is distributed in static/NOTO-SANS-JP-LICENSE.txt; the library package itself does not include font binaries.
+The theme loads Inter from `@fontsource-variable/inter` under the SIL Open Font License 1.1. The catalogue and Storybook include a copy of the license in `static/INTER-LICENSE.txt`.

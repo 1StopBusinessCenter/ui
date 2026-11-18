@@ -1,10 +1,11 @@
 /* Generated from ../tokens.json. Run pnpm tokens after editing tokens. */
 @import 'tw-animate-css';
 @import './primitives.css';
+@import '@fontsource-variable/inter';
 @source '../components';
 @source '../hooks';
 @source '../highlighter.js';
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:is(.dark *));
 :root {
 	--brand: #eb821c;
 	--background: #faf9f7;
@@ -18,10 +19,10 @@
 	--secondary: #f1eee7;
 	--secondary-foreground: #2d2925;
 	--muted: #f1eee7;
-	--muted-foreground: #5c554d;
+	--muted-foreground: #4e483f;
 	--accent: #fff0df;
 	--accent-foreground: #6f3613;
-	--destructive: #a21d25;
+	--destructive: #981720;
 	--border: #b5aa9b;
 	--input: #9c8f7e;
 	--ring: #a84708;
@@ -60,7 +61,7 @@
 	--secondary: #353028;
 	--secondary-foreground: #faf5ee;
 	--muted: #353028;
-	--muted-foreground: #c0b6a7;
+	--muted-foreground: #d7cebf;
 	--accent: #49301b;
 	--accent-foreground: #ffcf9e;
 	--destructive: #ff939a;
@@ -101,10 +102,10 @@
 	--secondary: #f1eee7;
 	--secondary-foreground: #2d2925;
 	--muted: #f1eee7;
-	--muted-foreground: #5c554d;
+	--muted-foreground: #4e483f;
 	--accent: #e2effc;
 	--accent-foreground: #134b7e;
-	--destructive: #a21d25;
+	--destructive: #981720;
 	--border: #b5aa9b;
 	--input: #738498;
 	--ring: #075caa;
@@ -142,7 +143,7 @@
 	--secondary: #353028;
 	--secondary-foreground: #faf5ee;
 	--muted: #353028;
-	--muted-foreground: #c0b6a7;
+	--muted-foreground: #d7cebf;
 	--accent: #203f5b;
 	--accent-foreground: #b7deff;
 	--destructive: #ff939a;
@@ -171,7 +172,7 @@
 	--primary-hover: #a7d5ff;
 }
 @theme inline {
-	--font-sans: 'Noto Sans JP Variable', 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, sans-serif;
+	--font-sans: 'Inter Variable', sans-serif;
 	--color-brand: var(--brand);
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
@@ -213,7 +214,7 @@
 	--color-primary-hover: var(--primary-hover);
 	--radius-sm: calc(var(--radius) * 0.6);
 	--radius-md: calc(var(--radius) * 0.8);
-	--radius-lg: calc(var(--radius) * 1);
+	--radius-lg: var(--radius);
 	--radius-xl: calc(var(--radius) * 1.4);
 	--radius-2xl: calc(var(--radius) * 1.8);
 	--radius-3xl: calc(var(--radius) * 2.2);
@@ -221,9 +222,6 @@
 }
 @layer base {
 	* { @apply border-border outline-ring/50; }
-	body { @apply bg-background text-foreground antialiased; }
+	body { @apply bg-background text-foreground; }
 	html { @apply font-sans; }
-}
-@media (prefers-reduced-motion: reduce) {
-	*, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

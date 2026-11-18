@@ -6,19 +6,11 @@
 		ref = $bindable(null),
 		class: className,
 		children,
-		scrollAreaLabel = 'Table',
 		...restProps
-	}: WithElementRef<HTMLTableAttributes> & { scrollAreaLabel?: string } = $props();
+	}: WithElementRef<HTMLTableAttributes> = $props();
 </script>
 
-<!-- svelte-ignore a11y_no_noninteractive_tabindex (Scrollable regions need keyboard focus for arrow-key scrolling.) -->
-<div
-	data-slot="table-container"
-	role="region"
-	aria-label={scrollAreaLabel}
-	tabindex="0"
-	class="relative w-full overflow-x-auto outline-none focus-visible:ring-2 focus-visible:ring-ring"
->
+<div data-slot="table-container" class="relative w-full overflow-x-auto">
 	<table
 		bind:this={ref}
 		data-slot="table"

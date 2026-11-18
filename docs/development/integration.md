@@ -11,7 +11,7 @@ ERPでは既存のimportを維持してプリミティブから移す。[ERPの�
 pnpm build:package
 pnpm pack --pack-destination artifacts
 # 消費するアプリのディレクトリで、作成されたtgzの実パスを指定
-pnpm add /absolute/path/to/1sbc-ui-0.1.0.tgz
+pnpm add /absolute/path/to/1sbc-ui-1.0.0.tgz
 ```
 
 パッケージ形式のSSRやCSS検証にはローカルtarballを使う。社内配布にnpmレジストリへの登録は不要。
@@ -35,6 +35,8 @@ pnpm add /absolute/path/to/1sbc-ui-0.1.0.tgz
 ```
 
 Viteのローカルリンク環境に多重runtimeが発生する場合は`resolve.dedupe: ['svelte', 'bits-ui']`を設定する。
+
+Sidebarのメニューツールチップを使う場合、`tooltipContentProps`の`escapeKeydownBehavior: 'defer-otherwise-close'`で、モバイルのシートをEscapeで閉じる操作を優先できる。
 
 ## 実checkoutの確認結果
 

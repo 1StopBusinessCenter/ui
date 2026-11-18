@@ -43,7 +43,6 @@
 <div
 	bind:this={ref}
 	data-slot="bubble-reactions"
-	role="group"
 	data-align={align}
 	data-side={side}
 	class={cn(bubbleReactionsVariants({ side, align }), className)}

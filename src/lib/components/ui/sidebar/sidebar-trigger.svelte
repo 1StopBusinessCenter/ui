@@ -9,11 +9,9 @@
 		ref = $bindable(null),
 		class: className,
 		onclick,
-		label = 'Toggle Sidebar',
 		...restProps
 	}: ComponentProps<typeof Button> & {
 		onclick?: (e: MouseEvent) => void;
-		label?: string;
 	} = $props();
 
 	const sidebar = useSidebar();
@@ -34,5 +32,5 @@
 	{...restProps}
 >
 	<PanelLeftIcon class="cn-rtl-flip" />
-	<span class="sr-only">{label}</span>
+	<span class="sr-only">Toggle Sidebar</span>
 </Button>
