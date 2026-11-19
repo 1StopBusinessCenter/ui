@@ -1,5 +1,11 @@
 # @1sbc/ui
 
+## 1.0.1
+
+### Patch Changes
+
+- Cloudflare向けのNativeSelectのref型を修正します。モバイルSidebarの案内を翻訳できるようにし、モバイルと展開中のSidebarではTooltipがEscape操作を妨げないようにします。Tabsの選択状態と向きに、既存のLumaスタイルが適用されるようにします。
+
 ## 1.0.0
 
 - 固定したLumaレジストリの全63コンポーネントと、4つの構成例を提供します。

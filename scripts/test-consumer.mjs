@@ -115,16 +115,39 @@ try {
 				const sidebarTooltip = page.locator('[data-slot="tooltip-content"]');
 				await expect(sidebarTooltip).toBeVisible();
 				await expect(sidebarTooltip).toHaveText('顧客管理');
+				const sidebarTrigger = page.getByRole('button', { name: 'Toggle Sidebar' });
+				await sidebarTrigger.press('Enter');
+				await page.getByRole('button', { name: '顧客', exact: true }).hover();
+				await expect(sidebarTooltip).toHaveCount(0);
+				await sidebarTrigger.press('Enter');
+				await page.getByRole('button', { name: '顧客', exact: true }).hover();
+				await expect(sidebarTooltip).toBeVisible();
 				await page.setViewportSize({ width: 390, height: 844 });
-				await page.getByRole('button', { name: 'Toggle Sidebar' }).click();
-				const mobileMenu = page.getByRole('dialog', { name: 'Sidebar' });
+				await sidebarTrigger.click();
+				const mobileMenu = page.getByRole('dialog', { name: '業務メニュー' });
 				await expect(mobileMenu).toBeVisible();
-				await expect(mobileMenu).toHaveAccessibleDescription('Displays the mobile sidebar.');
+				await expect(mobileMenu).toHaveAccessibleDescription('業務画面へ移動します。');
 				await mobileMenu.getByRole('button', { name: '顧客', exact: true }).hover();
-				await expect(sidebarTooltip).toHaveAttribute('hidden');
-				await expect(sidebarTooltip).toBeHidden();
+				await expect(sidebarTooltip).toHaveCount(0);
 				await page.keyboard.press('Escape');
 				await expect(mobileMenu).toBeHidden();
+				const nativeSelect = page.getByRole('combobox', { name: '表示する顧客' });
+				await nativeSelect.selectOption('active');
+				await expect(nativeSelect).toHaveValue('active');
+				const horizontal = page.getByTestId('horizontal-tabs');
+				await expect(horizontal).toHaveCSS('flex-direction', 'column');
+				await expect(page.getByTestId('vertical-tabs').getByRole('tablist')).toHaveCSS(
+					'flex-direction',
+					'column'
+				);
+				const first = horizontal.getByRole('tab', { name: '顧客情報' });
+				const second = horizontal.getByRole('tab', { name: '契約情報' });
+				await expect(first).toHaveAttribute('data-state', 'active');
+				await expect(first).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+				await expect(second).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+				await second.click();
+				await expect(second).toHaveAttribute('data-state', 'active');
+				await expect(second).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 			}
 			assert.deepEqual(errors, []);
 			console.log(
