@@ -22,4 +22,4 @@ Svelte、Bits UI、Tailwindはpeer。文脈を共有するSvelte/Bits UIの多�
 
 ## 自社変更
 
-1SBCとERPの配色を意味トークンで定義する。ホバー時の背景、タブの文字、コード強調にもコントラストを確保した配色を使う。コンポーネントの挙動は固定したLumaレジストリの実装に従い、パッケージ内で解決できる相対importとLucideアイコンを使う。アプリ固有のDatePicker・SelectControl等はアプリ側で合成する。
+1SBCとERPの配色を意味トークンで定義する。ホバー時の背景、タブの文字、コード強調にもコントラストを確保した配色を使う。コンポーネントの挙動は固定したLumaレジストリの実装に従い、パッケージ内で解決できる相対importとLucideアイコンを使う。アプリ固有のDatePicker・SelectControl等はアプリ側で合成する。Sidebarは `mobileTitle` と `mobileDescription` でモバイルダイアログを翻訳できる。メニュー項目のTooltipはデスクトップで折りたたんだときだけ表示する。TabsはBits UIの向きと選択状態に対応する。
