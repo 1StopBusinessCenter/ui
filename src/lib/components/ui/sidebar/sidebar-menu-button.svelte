@@ -76,7 +76,7 @@
 	{/if}
 {/snippet}
 
-{#if !tooltipContent}
+{#if !tooltipContent || sidebar.state !== 'collapsed' || sidebar.isMobile}
 	{@render Button({})}
 {:else}
 	<Tooltip.Root>
@@ -88,7 +88,6 @@
 		<Tooltip.Content
 			side="right"
 			align="center"
-			hidden={sidebar.state !== 'collapsed' || sidebar.isMobile}
 			{...tooltipContentProps}
 		>
 			{#if typeof tooltipContent === 'string'}
