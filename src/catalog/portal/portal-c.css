@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Roboto:wght@400;500;700;900&display=swap');
+
+/*
+ * 会員ポータル：1SBCブランドルール「プロファイルC（コーポレート）」に準じた色とフォント。
+ * ライブラリ本体のテーマ（Luma）は変更せず、ポータルのStoryだけに効かせる。
+ * 対象は、色とフォントのみ（レイアウト・文言・形・影・字間は、そのまま）。
+ * ダークモードは、Cに定めがないため、ライブラリのダークのまま。
+ * 色の出典: 1sbc-brand/assets/tokens.css, references/corporate.md
+ */
+html:not(.dark) .portal-c {
+	/* フォント: 英数字=Roboto（先頭）、日本語=Noto Sans JP */
+	--font-sans: 'Roboto', 'Noto Sans JP', 'Hiragino Kaku Gothic Pro', Meiryo, sans-serif;
+	font-family: var(--font-sans);
+
+	/* 面: 薄ベージュ地 + 白のカード + 濃ベージュ */
+	--background: #faf9f7;
+	--foreground: #000000;
+	--card: #ffffff;
+	--card-foreground: #000000;
+	--popover: #ffffff;
+	--popover-foreground: #000000;
+	--secondary: #f1eee7;
+	--secondary-foreground: #000000;
+	--muted: #f1eee7;
+	--muted-foreground: #666666; /* ブランド規定は#777。#777は薄ベージュ上で4.5:1に届かないため、一段濃く */
+	--accent: #f1eee7;
+	--accent-foreground: #000000;
+
+	/* オレンジ=テーマ色。文字は黒（白は不可） */
+	--primary: #eb821c;
+	--primary-foreground: #000000;
+	--primary-hover: #dc6932;
+
+	/* えんじ=数字などのポイントのみ（面には使わない） */
+	--destructive: #8c1016;
+
+	/* 罫線・入力枠・フォーカス */
+	--border: #cecece;
+	--input: #cecece;
+	--ring: #231815;
+
+	/* 左メニュー: 濃ベージュ地、選択中は白 */
+	--sidebar: #f1eee7;
+	--sidebar-foreground: #000000;
+	--sidebar-primary: #eb821c;
+	--sidebar-primary-foreground: #000000;
+	--sidebar-accent: #ffffff;
+	--sidebar-accent-foreground: #000000;
+	--sidebar-border: #cecece;
+	--sidebar-ring: #231815;
+}
+
+/* オレンジの小さな文字は読めないため、リンク・テキストの色は黒にする（オレンジは塗り・線・大きな要素だけ） */
+html:not(.dark) .portal-c .text-primary {
+	color: #000000;
+}
+
+/* ダーク面（ブランドのダーク）。上の文字は白、強調はオレンジ */
+html:not(.dark) .portal-c .bg-neutral-900 {
+	background-color: #231815;
+}
+html:not(.dark) .portal-c .bg-neutral-900 .text-primary {
+	color: #eb821c;
+}

@@ -18,8 +18,8 @@
 	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
 	import ChevronsUpDownIcon from '@lucide/svelte/icons/chevrons-up-down';
 	import LanguagesIcon from '@lucide/svelte/icons/languages';
-	import BuildingIcon from '@lucide/svelte/icons/building-2';
 	import type { Component, Snippet } from 'svelte';
+	import './portal-c.css';
 
 	/**
 	 * 会員ポータル共通の枠（左メニュー＋上部バー）。
@@ -49,17 +49,17 @@
 	];
 </script>
 
-<Sidebar.Provider style="--sidebar-width: 16rem;" class="min-h-svh">
+<Sidebar.Provider style="--sidebar-width: 16rem;" class="portal-c min-h-svh">
 	<Sidebar.Root>
 		<Sidebar.Header>
 			<Sidebar.Menu>
 				<Sidebar.MenuItem>
 					<Sidebar.MenuButton size="lg">
-						<div
-							class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground"
-						>
-							<BuildingIcon class="size-4" />
-						</div>
+						<img
+							src="/1SBC_Oster_WhiteShirt_Transparent.svg"
+							alt="1SBC"
+							class="size-8 shrink-0 rounded-lg object-contain"
+						/>
 						<div class="grid min-w-0 flex-1 text-left text-sm leading-tight">
 							<span class="font-medium">ワンストップビジネスセンター</span>
 							<span class="truncate text-xs text-muted-foreground">ワンストップ社内確認用</span>
