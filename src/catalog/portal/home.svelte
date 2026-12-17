@@ -17,7 +17,7 @@
 	import { pinned } from './pinned.js';
 	import ServiceCard from './service-card.svelte';
 	import { go } from './nav.js';
-	import { available, comingSoon, inUse } from './services.js';
+	import { available, comingSoon } from './services.js';
 
 	/** バーチャルオフィスの契約者か。契約者だけに「マイメニュー」を出す */
 	let { contractor = true }: { contractor?: boolean } = $props();
@@ -285,8 +285,9 @@
 			</div>
 			<div>
 				<ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-					{#each [...inUse, ...available].slice(0, 3) as s (s.title)}
-						<ServiceCard {s} inUse={inUse.includes(s)} />
+					<!-- 契約済み（ご利用中）は出さず、これから契約してもらえそうなものを出す -->
+					{#each available.slice(0, 3) as s (s.title)}
+						<ServiceCard {s} />
 					{/each}
 					{#each comingSoon.slice(0, 3) as s (s.title)}
 						<ServiceCard {s} soon />

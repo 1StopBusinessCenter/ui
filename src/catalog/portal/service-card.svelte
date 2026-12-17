@@ -14,7 +14,7 @@
 	>
 		<span
 			class="flex size-14 shrink-0 items-center justify-center rounded-full text-black {soon
-				? 'bg-(--pc-beige-dark)'
+				? 'bg-[#fdeaed]'
 				: inUse
 					? 'bg-[#e1f3e4]'
 					: 'bg-[#fffbd1]'}"
