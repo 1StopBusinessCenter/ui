@@ -1,0 +1,438 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Roboto:wght@400;500;700;900&display=swap');
+
+/*
+ * 会員ポータル：1SBCブランドルール「プロファイルC（コーポレート）」に準じた色とフォント。
+ * ライブラリ本体のテーマ（Luma）は変更せず、ポータルのStoryだけに効かせる。
+ * 対象は、色とフォントのみ（レイアウト・文言・形・影・字間は、そのまま）。
+ * ダークモードは、Cに定めがないため、ライブラリのダークのまま。
+ * 色の出典: 1sbc-brand/assets/tokens.css, references/corporate.md
+ */
+html:not(.dark) .portal-c {
+	/* フォント: 英数字=Roboto（先頭）、日本語=Noto Sans JP */
+	--font-sans: 'Roboto', 'Noto Sans JP', 'Hiragino Kaku Gothic Pro', Meiryo, sans-serif;
+	font-family: var(--font-sans);
+
+	/* 面: 薄ベージュ地 + 白のカード + 濃ベージュ */
+	--background: #faf9f7;
+	--foreground: #000000;
+	--card: #ffffff;
+	--card-foreground: #000000;
+	--popover: #ffffff;
+	--popover-foreground: #000000;
+	--secondary: #f1eee7;
+	--secondary-foreground: #000000;
+	--muted: #f1eee7;
+	--muted-foreground: #666666; /* ブランド規定は#777。#777は薄ベージュ上で4.5:1に届かないため、一段濃く */
+	--accent: #f1eee7;
+	--accent-foreground: #000000;
+
+	/* オレンジ=テーマ色。文字は黒（白は不可） */
+	--primary: #eb821c;
+	--primary-foreground: #000000;
+	--primary-hover: #dc6932;
+
+	/* えんじ=数字などのポイントのみ（面には使わない） */
+	--destructive: #8c1016;
+
+	/* 罫線・入力枠・フォーカス */
+	--border: #cecece;
+	--input: #cecece;
+	--ring: #231815;
+
+	/* 左メニュー: 濃ベージュ地、選択中は白 */
+	--sidebar: #fffaf3;
+	--sidebar-foreground: #000000;
+	--sidebar-primary: #eb821c;
+	--sidebar-primary-foreground: #000000;
+	--sidebar-accent: #f1eee7;
+	--sidebar-accent-foreground: #000000;
+	--sidebar-border: #cecece;
+	--sidebar-ring: #231815;
+}
+
+/* オレンジの小さな文字は読めないため、リンク・テキストの色は黒にする（オレンジは塗り・線・大きな要素だけ） */
+html:not(.dark) .portal-c .text-primary {
+	color: #000000;
+}
+
+/* ダーク面（ブランドのダーク）。上の文字は白、強調はオレンジ */
+html:not(.dark) .portal-c .bg-neutral-900 {
+	background-color: #231815;
+}
+html:not(.dark) .portal-c .bg-neutral-900 .text-primary {
+	color: #eb821c;
+}
+
+/*
+ * ホームの再構成（B案）: 売り場=サービス寄り（オレンジ・黄の色面、大きな数字）／マイページ=コーポレート寄り（静か）
+ * 影なし。ライト・ダーク共通で使う変数と部品。
+ */
+.portal-c {
+	--pc-orange: #eb821c;
+	--pc-dark: #231815;
+	--pc-yellow: #fff100;
+	--pc-line: #cecece;
+	--pc-beige-dark: #f1eee7;
+}
+.portal-c *,
+.portal-c *::before,
+.portal-c *::after {
+	box-shadow: none !important;
+}
+.portal-c .pc-label {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-family: 'Roboto', sans-serif;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.24em;
+	text-transform: uppercase;
+	color: #666;
+	margin-bottom: 6px;
+}
+.portal-c .pc-label::before {
+	content: '';
+	width: 36px;
+	height: 2px;
+	background: var(--pc-orange);
+}
+.portal-c .pc-chip {
+	display: inline-flex;
+	width: fit-content;
+	align-items: center;
+	border: 1px solid currentColor;
+	border-radius: 50px;
+	padding: 2px 12px;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.6;
+}
+.portal-c .pc-chip--line {
+	border-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+.portal-c .pc-chip--yellow {
+	background: var(--pc-yellow);
+	border-color: var(--pc-yellow);
+	color: #000;
+}
+/* ダーク地のスライド（1SBC Bots）。黒地、オレンジの光と同心円。コンテンツは前面に出す */
+.portal-c .pc-slide--dark {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	border-color: #2a2a2a;
+	background-image:
+		radial-gradient(circle at 78% 50%, rgb(235 130 28 / 0.3), transparent 55%),
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' fill='none'%3E%3Ccircle cx='300' cy='150' r='96' stroke='%23eb821c' stroke-width='1.5'/%3E%3Ccircle cx='300' cy='150' r='140' stroke='%23ffffff' stroke-opacity='.14'/%3E%3Ccircle cx='300' cy='150' r='190' stroke='%23ffffff' stroke-opacity='.09'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-size:
+		100% 100%,
+		cover;
+	background-position:
+		center,
+		right center;
+}
+@media (max-width: 767px) {
+	/* スマホは縦積みで文字と重なるため、輪は出さず、オレンジの光だけにする */
+	.portal-c .pc-slide--dark {
+		background-image: radial-gradient(circle at 50% 78%, rgb(235 130 28 / 0.3), transparent 60%);
+	}
+}
+.portal-c .pc-chip--on-dark {
+	background: transparent;
+	border-color: var(--pc-orange);
+	color: var(--pc-orange);
+}
+.portal-c .pc-btn.pc-btn--on-dark {
+	background: transparent;
+	border-color: #fff;
+	color: #fff;
+}
+.portal-c a:hover .pc-btn.pc-btn--on-dark,
+.portal-c .pc-btn.pc-btn--on-dark:hover {
+	background: var(--pc-orange);
+	border-color: var(--pc-orange);
+	color: #000;
+	opacity: 1;
+}
+.portal-c .pc-chip--sm {
+	padding: 0 8px;
+}
+.portal-c .pc-num {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 4px;
+	line-height: 1;
+}
+.portal-c .pc-num__big {
+	font-family: 'Roboto', sans-serif;
+	font-weight: 900;
+	font-size: clamp(44px, 5.6vw, 84px);
+	letter-spacing: 0;
+}
+.portal-c .pc-num__unit {
+	font-weight: 900;
+	font-size: clamp(20px, 3vw, 32px);
+}
+.portal-c .pc-num__cap {
+	flex-basis: 100%;
+	margin-top: 8px;
+	font-size: 13px;
+	font-weight: 700;
+}
+.portal-c .pc-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	border: 2px solid transparent;
+	border-radius: 50px;
+	padding: 10px 22px;
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.4;
+	color: #000;
+	transition: opacity 0.2s;
+}
+.portal-c a:hover .pc-btn {
+	opacity: 0.85;
+}
+.portal-c .pc-btn--orange {
+	background: var(--pc-orange);
+}
+.portal-c .pc-btn--outline {
+	background: #fff;
+	border-color: #000;
+}
+/* ホバー/キーボードフォーカスで、背景が濃い茶色、文字が白に変わる。動きを減らす設定では、色だけ変える */
+.portal-c .pc-btn.pc-btn--outline {
+	transition:
+		background-color 0.2s,
+		color 0.2s,
+		border-color 0.2s;
+}
+.portal-c .pc-btn.pc-btn--outline:hover,
+.portal-c .pc-btn.pc-btn--outline:focus-visible {
+	background: var(--pc-dark);
+	border-color: var(--pc-dark);
+	color: #fff;
+	opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.portal-c .pc-btn.pc-btn--outline {
+		transition:
+			background-color 0.2s,
+			color 0.2s,
+			border-color 0.2s,
+			transform 0.2s;
+	}
+	.portal-c .pc-btn.pc-btn--outline:hover {
+		transform: translateY(-2px);
+	}
+	.portal-c .pc-btn.pc-btn--outline svg {
+		transition: transform 0.2s;
+	}
+	.portal-c .pc-btn.pc-btn--outline:hover svg {
+		transform: translateX(4px);
+	}
+}
+.portal-c .pc-date {
+	font-size: 13px;
+	font-weight: 700;
+}
+.portal-c .pc-date span {
+	font-family: 'Roboto', sans-serif;
+	font-weight: 900;
+	font-size: 28px;
+	margin-right: 4px;
+}
+.portal-c .pc-count {
+	font-family: 'Roboto', sans-serif;
+	font-weight: 900;
+	font-size: 36px;
+	line-height: 1;
+}
+.portal-c .pc-count small {
+	font-size: 14px;
+	font-weight: 700;
+	margin-left: 2px;
+}
+.portal-c .pc-count--lg {
+	font-size: 44px;
+}
+.portal-c .pc-count--alert {
+	color: #8c1016;
+}
+
+/* 字間: ブランド規定（PC 3.2px）よりかなり狭い「少し」の値。大きな数字は個別に0。 */
+.portal-c {
+	letter-spacing: 0.05em;
+}
+
+/* スライドショーの矢印（黒い丸＋白い矢印）と、黒いボタン */
+.portal-c .pc-arrow {
+	width: 56px;
+	height: 56px;
+	border: 0;
+	border-radius: 9999px;
+	background: var(--pc-dark);
+	color: #fff;
+}
+.portal-c .pc-arrow:hover {
+	background: #401a09;
+	color: #fff;
+}
+.portal-c .pc-arrow svg {
+	width: 24px;
+	height: 24px;
+}
+.portal-c .pc-btn--dark {
+	background: var(--pc-dark);
+	color: #fff;
+}
+
+/* お知らせ: 縦に1件ずつ切り替える。動きを減らす設定では、動かさない */
+.portal-c .pc-ticker {
+	transition: transform 0.6s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+	.portal-c .pc-ticker {
+		transition: none;
+	}
+}
+
+/* 大きめのラベル（お知らせ）: 普通の太さ */
+.portal-c .pc-chip--lg {
+	padding: 4px 18px;
+	font-size: 13px;
+	font-weight: 400;
+}
+
+/* オレンジ地・白文字・枠なしのラベル。白文字が読めるよう、オレンジは少し濃い（#C0540A、白との比率4.5:1以上） */
+.portal-c .pc-chip--orange {
+	background: #c0540a;
+	border: 0;
+	color: #fff;
+}
+
+/* ギフトカードの金額（Roboto 900、オレンジの大きな数字） */
+.portal-c .pc-gift-yen {
+	font-family: 'Roboto', sans-serif;
+	font-weight: 900;
+	font-size: 40px;
+	line-height: 1.2;
+	color: #c0540a;
+}
+
+/* ヘッダー: ダーク補助02のブラウン地。社名はオレンジ、ほかは白文字・白アイコン */
+.portal-c .pc-header {
+	background: #31241e;
+	color: #fff;
+}
+.portal-c .pc-header *:not(img) {
+	color: #fff;
+}
+.portal-c .pc-header .pc-header__name,
+.portal-c .pc-header .pc-header__sub {
+	color: var(--pc-orange);
+}
+/* ヘッダーのタグライン: 表示時に1文字ずつ下から現れ、そのあと文字が波のように軽く上下に跳ねる。
+   動きを減らす設定では、動かさず白のまま */
+.portal-c .pc-tagline__c {
+	display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.portal-c .pc-tagline__c {
+		animation:
+			pc-tagline-in 0.6s ease-out both,
+			pc-tagline-wave 4.5s ease-in-out infinite;
+		animation-delay:
+			calc(var(--i) * 45ms),
+			calc(1.8s + var(--i) * 80ms);
+	}
+}
+@keyframes pc-tagline-in {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+/* 入場は transform、波は translate で動かし、2つが干渉しないようにする */
+@keyframes pc-tagline-wave {
+	0%,
+	35%,
+	100% {
+		translate: 0 0;
+	}
+	15% {
+		translate: 0 -4px;
+	}
+}
+.portal-c .pc-header button:hover,
+.portal-c .pc-header a:hover {
+	background: rgb(255 255 255 / 0.12);
+}
+
+/* カードの見出し: 太字＋短いオレンジの線 */
+.portal-c .pc-card-title {
+	font-size: 18px;
+	font-weight: 900;
+	line-height: 1.4;
+	padding-bottom: 10px;
+	position: relative;
+}
+.portal-c .pc-card-title::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 28px;
+	height: 3px;
+	background: var(--pc-orange);
+}
+
+/* サービス一覧の下の帯 */
+.portal-c .pc-banner {
+	display: grid;
+	grid-template-columns: 1fr;
+	overflow: hidden;
+	border: 1px solid var(--pc-line);
+	border-radius: 24px;
+	background: #fff;
+}
+@media (min-width: 768px) {
+	.portal-c .pc-banner {
+		grid-template-columns: 1.3fr 1fr;
+	}
+}
+.portal-c .pc-banner__text {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 24px 28px;
+	border-left: 8px solid var(--pc-orange);
+}
+@media (min-width: 768px) {
+	.portal-c .pc-banner__text {
+		padding: 40px;
+	}
+}
+.portal-c .pc-banner__media {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	background: var(--pc-dark);
+}
+.portal-c .pc-banner__img {
+	width: 224px;
+	height: 224px;
+	max-width: 100%;
+	object-fit: contain;
+	border-radius: 16px;
+}
