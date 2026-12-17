@@ -35,7 +35,7 @@ export const inUse: Service[] = [
 
 /** 今すぐ使えるサービスのうち、ご利用中ではないもの（文面は、現在のポータルと同じ） */
 export const available: Service[] = [
-	{ title: '会議室', text: '来客や商談の場所に困りません。', icon: CalendarIcon },
+	{ title: '貸し会議室', text: '来客や商談の場所に困りません。', icon: CalendarIcon },
 	{
 		title: '電話転送',
 		text: '会社の番号にかかった電話を、手元の携帯で受けられます。',

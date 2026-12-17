@@ -368,7 +368,7 @@
 						<Card.Content class="flex flex-1 flex-col gap-4">
 							<div class="flex min-h-16 flex-col justify-end gap-1">
 								<span class="text-sm text-muted-foreground">ご契約中のプラン</span>
-								<span class="text-xl leading-snug font-black">バーチャルオフィス プレミアム</span>
+								<span class="text-xl leading-snug font-black">プレミアムプラン</span>
 							</div>
 							<dl class="grid grid-cols-3 gap-3 border-t border-border pt-4 text-sm">
 								{#each contract as c (c.label)}
