@@ -12,8 +12,16 @@
 		date,
 		title,
 		tone,
+		image = '',
 		badge = true
-	}: { kind?: string; date: string; title: string; tone: string; badge?: boolean } = $props();
+	}: {
+		kind?: string;
+		date: string;
+		title: string;
+		tone: string;
+		image?: string;
+		badge?: boolean;
+	} = $props();
 </script>
 
 <a
@@ -21,12 +29,16 @@
 	class="group/rec block rounded-4xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 >
 	<Card.Root class="h-full gap-0 py-0 transition-shadow group-hover/rec:shadow-lg">
-		<div
-			class="aspect-[16/9] w-full"
-			style={`background:${tone}`}
-			role="img"
-			aria-label="サムネイル（見本）"
-		></div>
+		{#if image}
+			<img src={image} alt="" class="aspect-[3/2] w-full object-cover" />
+		{:else}
+			<div
+				class="aspect-[3/2] w-full"
+				style={`background:${tone}`}
+				role="img"
+				aria-label="サムネイル（見本）"
+			></div>
+		{/if}
 		<div class="flex flex-col gap-2 p-4">
 			{#if badge}
 				<div class="flex items-center gap-2">

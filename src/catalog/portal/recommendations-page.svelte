@@ -11,7 +11,7 @@
 		<ul class="grid gap-4 sm:grid-cols-2">
 			{#each recommendations as r (r.title)}
 				<li>
-					<RecommendationCard date={r.date} title={r.title} tone={r.tone} />
+					<RecommendationCard date={r.date} title={r.title} tone={r.tone} image={r.image} />
 				</li>
 			{/each}
 		</ul>

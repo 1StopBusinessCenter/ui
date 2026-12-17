@@ -40,11 +40,11 @@ html:not(.dark) .portal-c {
 	--ring: #231815;
 
 	/* 左メニュー: 濃ベージュ地、選択中は白 */
-	--sidebar: #f1eee7;
+	--sidebar: #fffaf3;
 	--sidebar-foreground: #000000;
 	--sidebar-primary: #eb821c;
 	--sidebar-primary-foreground: #000000;
-	--sidebar-accent: #ffffff;
+	--sidebar-accent: #f1eee7;
 	--sidebar-accent-foreground: #000000;
 	--sidebar-border: #cecece;
 	--sidebar-ring: #231815;
@@ -61,4 +61,191 @@ html:not(.dark) .portal-c .bg-neutral-900 {
 }
 html:not(.dark) .portal-c .bg-neutral-900 .text-primary {
 	color: #eb821c;
+}
+
+/*
+ * ホームの再構成（B案）: 売り場=サービス寄り（オレンジ・黄の色面、大きな数字）／マイページ=コーポレート寄り（静か）
+ * 影なし。ライト・ダーク共通で使う変数と部品。
+ */
+.portal-c {
+	--pc-orange: #eb821c;
+	--pc-dark: #231815;
+	--pc-yellow: #fff100;
+	--pc-line: #cecece;
+	--pc-beige-dark: #f1eee7;
+}
+.portal-c *,
+.portal-c *::before,
+.portal-c *::after {
+	box-shadow: none !important;
+}
+.portal-c .pc-label {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-family: 'Roboto', sans-serif;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.24em;
+	text-transform: uppercase;
+	color: #666;
+	margin-bottom: 6px;
+}
+.portal-c .pc-label::before {
+	content: '';
+	width: 36px;
+	height: 2px;
+	background: var(--pc-orange);
+}
+.portal-c .pc-chip {
+	display: inline-flex;
+	width: fit-content;
+	align-items: center;
+	border: 1px solid currentColor;
+	border-radius: 50px;
+	padding: 2px 12px;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.6;
+}
+.portal-c .pc-chip--line {
+	border-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+.portal-c .pc-chip--yellow {
+	background: var(--pc-yellow);
+	border-color: var(--pc-yellow);
+	color: #000;
+}
+.portal-c .pc-chip--sm {
+	padding: 0 8px;
+}
+.portal-c .pc-num {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 4px;
+	line-height: 1;
+}
+.portal-c .pc-num__big {
+	font-family: 'Roboto', sans-serif;
+	font-weight: 900;
+	font-size: clamp(44px, 5.6vw, 84px);
+	letter-spacing: 0;
+}
+.portal-c .pc-num__unit {
+	font-weight: 900;
+	font-size: clamp(20px, 3vw, 32px);
+}
+.portal-c .pc-num__cap {
+	flex-basis: 100%;
+	margin-top: 8px;
+	font-size: 13px;
+	font-weight: 700;
+}
+.portal-c .pc-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	border: 2px solid transparent;
+	border-radius: 50px;
+	padding: 10px 22px;
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.4;
+	color: #000;
+	transition: opacity 0.2s;
+}
+.portal-c a:hover .pc-btn {
+	opacity: 0.85;
+}
+.portal-c .pc-btn--orange {
+	background: var(--pc-orange);
+}
+.portal-c .pc-btn--outline {
+	background: #fff;
+	border-color: #000;
+}
+.portal-c .pc-date {
+	font-size: 13px;
+	font-weight: 700;
+}
+.portal-c .pc-date span {
+	font-family: 'Roboto', sans-serif;
+	font-weight: 900;
+	font-size: 28px;
+	margin-right: 4px;
+}
+.portal-c .pc-count {
+	font-family: 'Roboto', sans-serif;
+	font-weight: 900;
+	font-size: 36px;
+	line-height: 1;
+}
+.portal-c .pc-count small {
+	font-size: 14px;
+	font-weight: 700;
+	margin-left: 2px;
+}
+.portal-c .pc-count--alert {
+	color: #8c1016;
+}
+
+/* 字間: ブランド規定（PC 3.2px）よりかなり狭い「少し」の値。大きな数字は個別に0。 */
+.portal-c {
+	letter-spacing: 0.05em;
+}
+
+/* スライドショーの矢印（黒い丸＋白い矢印）と、黒いボタン */
+.portal-c .pc-arrow {
+	width: 56px;
+	height: 56px;
+	border: 0;
+	border-radius: 9999px;
+	background: var(--pc-dark);
+	color: #fff;
+}
+.portal-c .pc-arrow:hover {
+	background: #401a09;
+	color: #fff;
+}
+.portal-c .pc-arrow svg {
+	width: 24px;
+	height: 24px;
+}
+.portal-c .pc-btn--dark {
+	background: var(--pc-dark);
+	color: #fff;
+}
+
+/* お知らせ: 縦に1件ずつ切り替える。動きを減らす設定では、動かさない */
+.portal-c .pc-ticker {
+	transition: transform 0.6s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+	.portal-c .pc-ticker {
+		transition: none;
+	}
+}
+
+/* 大きめのラベル（お知らせ）: 普通の太さ */
+.portal-c .pc-chip--lg {
+	padding: 4px 18px;
+	font-size: 13px;
+	font-weight: 400;
+}
+
+/* オレンジ地・白文字・枠なしのラベル。白文字が読めるよう、オレンジは少し濃い（#C0540A、白との比率4.5:1以上） */
+.portal-c .pc-chip--orange {
+	background: #c0540a;
+	border: 0;
+	color: #fff;
+}
+
+/* ギフトカードの金額（Roboto 900、オレンジの大きな数字） */
+.portal-c .pc-gift-yen {
+	font-family: 'Roboto', sans-serif;
+	font-weight: 900;
+	font-size: 40px;
+	line-height: 1.2;
+	color: #c0540a;
 }

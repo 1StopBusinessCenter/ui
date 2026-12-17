@@ -3,12 +3,14 @@ export const recommendations = [
 	{
 		date: '2026-08-01',
 		title: '初期費用0円・月額利用料3か月無料の「追加契約プログラム」',
-		tone: 'linear-gradient(135deg,#bfd7ea,#7fa6c9)'
+		tone: 'linear-gradient(135deg,#bfd7ea,#7fa6c9)',
+		image: '/additional-contract-1200x800.jpg'
 	},
 	{
 		date: '2026-08-01',
-		title: '友人紹介でAmazonギフトカード10,000円プレゼント！',
-		tone: 'linear-gradient(135deg,#fff36b,#f7e500)'
+		title: '友人紹介でAmazonギフトカード30,000円プレゼント！',
+		tone: 'linear-gradient(135deg,#fff36b,#f7e500)',
+		image: '/firend_banner-1200x800.png'
 	},
 	{
 		date: '2026-03-02',

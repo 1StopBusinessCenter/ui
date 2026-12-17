@@ -1,9 +1,8 @@
-<script lang="ts">
+﻿<script lang="ts">
 	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 	import * as Breadcrumb from '#lib/components/ui/breadcrumb/index.js';
 	import * as Collapsible from '#lib/components/ui/collapsible/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
-	import { Separator } from '#lib/components/ui/separator/index.js';
 	import HouseIcon from '@lucide/svelte/icons/house';
 	import GridIcon from '@lucide/svelte/icons/layout-grid';
 	import BellIcon from '@lucide/svelte/icons/bell';
@@ -17,6 +16,8 @@
 	import UsersIcon from '@lucide/svelte/icons/users';
 	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
 	import ChevronsUpDownIcon from '@lucide/svelte/icons/chevrons-up-down';
+	import BookOpenIcon from '@lucide/svelte/icons/book-open';
+	import ExternalLinkIcon from '@lucide/svelte/icons/external-link';
 	import LanguagesIcon from '@lucide/svelte/icons/languages';
 	import type { Component, Snippet } from 'svelte';
 	import './portal-c.css';
@@ -49,117 +50,25 @@
 	];
 </script>
 
-<Sidebar.Provider style="--sidebar-width: 16rem;" class="portal-c min-h-svh">
-	<Sidebar.Root>
-		<Sidebar.Header>
-			<Sidebar.Menu>
-				<Sidebar.MenuItem>
-					<Sidebar.MenuButton size="lg">
-						<img
-							src="/1SBC_Oster_WhiteShirt_Transparent.svg"
-							alt="1SBC"
-							class="size-8 shrink-0 rounded-lg object-contain"
-						/>
-						<div class="grid min-w-0 flex-1 text-left text-sm leading-tight">
-							<span class="font-medium">ワンストップビジネスセンター</span>
-							<span class="truncate text-xs text-muted-foreground">ワンストップ社内確認用</span>
-						</div>
-						<ChevronsUpDownIcon class="ml-auto size-4" />
-					</Sidebar.MenuButton>
-				</Sidebar.MenuItem>
-			</Sidebar.Menu>
-		</Sidebar.Header>
-		<Sidebar.Content>
-			<Sidebar.Group>
-				<Sidebar.GroupLabel>ポータル</Sidebar.GroupLabel>
-				<Sidebar.GroupContent>
-					<Sidebar.Menu>
-						{#each portal as item (item.title)}
-							<Sidebar.MenuItem>
-								<Sidebar.MenuButton isActive={item.title === current}>
-									<item.icon />
-									<span>{item.title}</span>
-								</Sidebar.MenuButton>
-							</Sidebar.MenuItem>
-						{/each}
-					</Sidebar.Menu>
-				</Sidebar.GroupContent>
-			</Sidebar.Group>
-			<Sidebar.Group>
-				<Sidebar.GroupLabel>マイメニュー</Sidebar.GroupLabel>
-				<Sidebar.GroupContent>
-					<Sidebar.Menu>
-						{#each myMenu as item (item.title)}
-							{#if item.children}
-								<Collapsible.Root class="group/collapsible">
-									{#snippet child({ props })}
-										<Sidebar.MenuItem {...props}>
-											<Collapsible.Trigger>
-												{#snippet child({ props })}
-													<Sidebar.MenuButton {...props}>
-														<item.icon />
-														<span>{item.title}</span>
-														<ChevronRightIcon
-															class="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-90"
-														/>
-													</Sidebar.MenuButton>
-												{/snippet}
-											</Collapsible.Trigger>
-											<Collapsible.Content>
-												<Sidebar.MenuSub>
-													{#each item.children as sub (sub)}
-														<Sidebar.MenuSubItem>
-															<Sidebar.MenuSubButton href="#main">
-																<span>{sub}</span>
-															</Sidebar.MenuSubButton>
-														</Sidebar.MenuSubItem>
-													{/each}
-												</Sidebar.MenuSub>
-											</Collapsible.Content>
-										</Sidebar.MenuItem>
-									{/snippet}
-								</Collapsible.Root>
-							{:else}
-								<Sidebar.MenuItem>
-									<Sidebar.MenuButton>
-										<item.icon />
-										<span>{item.title}</span>
-									</Sidebar.MenuButton>
-								</Sidebar.MenuItem>
-							{/if}
-						{/each}
-					</Sidebar.Menu>
-				</Sidebar.GroupContent>
-			</Sidebar.Group>
-		</Sidebar.Content>
-		<Sidebar.Footer>
-			<Sidebar.Menu>
-				<Sidebar.MenuItem>
-					<Sidebar.MenuButton size="lg">
-						<div
-							class="flex size-8 shrink-0 items-center justify-center rounded-full bg-sidebar-accent text-sm font-medium text-sidebar-accent-foreground"
-						>
-							八
-						</div>
-						<div class="grid min-w-0 flex-1 text-left text-sm leading-tight">
-							<span class="truncate font-medium">八代 有史</span>
-							<span class="truncate text-xs text-muted-foreground">yashiro@example.com</span>
-						</div>
-						<ChevronsUpDownIcon class="ml-auto size-4" />
-					</Sidebar.MenuButton>
-				</Sidebar.MenuItem>
-			</Sidebar.Menu>
-		</Sidebar.Footer>
-		<Sidebar.Rail />
-	</Sidebar.Root>
-
-	<Sidebar.Inset class="min-w-0">
-		<header
-			class="sticky top-0 z-10 flex h-14 shrink-0 items-center gap-2 border-b bg-background/95 px-4 backdrop-blur"
-		>
-			<Sidebar.Trigger class="-ml-1" />
-			<Separator orientation="vertical" class="mr-2 data-[orientation=vertical]:h-4" />
-			<Breadcrumb.Root>
+<Sidebar.Provider
+	style="--sidebar-width: 16rem;"
+	class="portal-c -m-4 min-h-svh w-[calc(100%+2rem)]! flex-col"
+>
+	<header class="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2 border-b bg-white px-4">
+		<Sidebar.Trigger class="-ml-1 md:hidden" />
+		<div class="flex min-w-0 items-center gap-3">
+			<img
+				src="/1SBC_Oster_WhiteShirt_Transparent.svg"
+				alt="1SBC"
+				class="size-9 shrink-0 object-contain"
+			/>
+			<div class="hidden min-w-0 leading-tight sm:grid">
+				<span class="truncate text-sm font-bold">ワンストップビジネスセンター</span>
+				<span class="truncate text-xs text-muted-foreground">ワンストップ社内確認用</span>
+			</div>
+		</div>
+		{#if crumbs.length > 1}
+			<Breadcrumb.Root class="ml-4">
 				<Breadcrumb.List>
 					{#each crumbs as crumb, i (crumb.label)}
 						<Breadcrumb.Item>
@@ -173,17 +82,113 @@
 					{/each}
 				</Breadcrumb.List>
 			</Breadcrumb.Root>
-			<div class="ml-auto flex items-center gap-1">
-				<Button variant="ghost" size="sm" class="hidden sm:inline-flex">チュートリアル</Button>
-				<Button variant="ghost" size="sm" class="hidden sm:inline-flex">サービスサイト</Button>
-				<Button variant="ghost" size="icon" aria-label="言語を切り替える">
-					<LanguagesIcon />
-				</Button>
-			</div>
-		</header>
+		{/if}
+		<div class="ml-auto flex items-center gap-1">
+			<Button variant="ghost" size="sm" class="hidden text-[9.5pt] sm:inline-flex"
+				><BookOpenIcon />チュートリアル</Button
+			>
+			<Button variant="ghost" size="sm" class="hidden text-[9.5pt] sm:inline-flex"
+				><ExternalLinkIcon />サービスサイト</Button
+			>
+			<Button variant="ghost" size="icon" aria-label="言語を切り替える">
+				<LanguagesIcon />
+			</Button>
+		</div>
+	</header>
+	<div class="flex min-w-0 flex-1">
+		<Sidebar.Root collapsible="icon" class="top-16 h-[calc(100svh-4rem)]!">
+			<Sidebar.Content
+				class="[&_[data-sidebar=menu-button]]:font-bold [&_[data-sidebar=menu]]:gap-[12px]"
+			>
+				<Sidebar.Group class="relative pt-10">
+					<Sidebar.Trigger
+						class="absolute top-1.5 right-2 z-10 hidden group-data-[collapsible=icon]:top-2 group-data-[collapsible=icon]:right-auto group-data-[collapsible=icon]:left-1/2 group-data-[collapsible=icon]:-translate-x-1/2 md:inline-flex"
+					/>
+					<Sidebar.GroupContent>
+						<Sidebar.Menu>
+							{#each portal as item (item.title)}
+								<Sidebar.MenuItem>
+									<Sidebar.MenuButton isActive={item.title === current}>
+										<item.icon />
+										<span>{item.title}</span>
+									</Sidebar.MenuButton>
+								</Sidebar.MenuItem>
+							{/each}
+						</Sidebar.Menu>
+					</Sidebar.GroupContent>
+				</Sidebar.Group>
+				<Sidebar.Group>
+					<Sidebar.GroupLabel class="font-bold text-[#a84708]">マイメニュー</Sidebar.GroupLabel>
+					<Sidebar.GroupContent>
+						<Sidebar.Menu>
+							{#each myMenu as item (item.title)}
+								{#if item.children}
+									<Collapsible.Root class="group/collapsible">
+										{#snippet child({ props })}
+											<Sidebar.MenuItem {...props}>
+												<Collapsible.Trigger>
+													{#snippet child({ props })}
+														<Sidebar.MenuButton {...props}>
+															<item.icon />
+															<span>{item.title}</span>
+															<ChevronRightIcon
+																class="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-90"
+															/>
+														</Sidebar.MenuButton>
+													{/snippet}
+												</Collapsible.Trigger>
+												<Collapsible.Content>
+													<Sidebar.MenuSub>
+														{#each item.children as sub (sub)}
+															<Sidebar.MenuSubItem>
+																<Sidebar.MenuSubButton href="#main">
+																	<span>{sub}</span>
+																</Sidebar.MenuSubButton>
+															</Sidebar.MenuSubItem>
+														{/each}
+													</Sidebar.MenuSub>
+												</Collapsible.Content>
+											</Sidebar.MenuItem>
+										{/snippet}
+									</Collapsible.Root>
+								{:else}
+									<Sidebar.MenuItem>
+										<Sidebar.MenuButton>
+											<item.icon />
+											<span>{item.title}</span>
+										</Sidebar.MenuButton>
+									</Sidebar.MenuItem>
+								{/if}
+							{/each}
+						</Sidebar.Menu>
+					</Sidebar.GroupContent>
+				</Sidebar.Group>
+			</Sidebar.Content>
+			<Sidebar.Footer>
+				<Sidebar.Menu>
+					<Sidebar.MenuItem>
+						<Sidebar.MenuButton size="lg">
+							<div
+								class="flex size-8 shrink-0 items-center justify-center rounded-full bg-sidebar-accent text-sm font-medium text-sidebar-accent-foreground"
+							>
+								八
+							</div>
+							<div class="grid min-w-0 flex-1 text-left text-sm leading-tight">
+								<span class="truncate font-medium">八代 有史</span>
+								<span class="truncate text-xs text-muted-foreground">yashiro@example.com</span>
+							</div>
+							<ChevronsUpDownIcon class="ml-auto size-4" />
+						</Sidebar.MenuButton>
+					</Sidebar.MenuItem>
+				</Sidebar.Menu>
+			</Sidebar.Footer>
+			<Sidebar.Rail />
+		</Sidebar.Root>
 
-		<main id="main" class="mx-auto flex w-full max-w-5xl flex-col gap-6 p-4 md:p-6">
-			{@render children?.()}
-		</main>
-	</Sidebar.Inset>
+		<Sidebar.Inset class="min-w-0">
+			<main id="main" class="mx-auto flex w-full max-w-5xl flex-col gap-6 p-4 md:p-6">
+				{@render children?.()}
+			</main>
+		</Sidebar.Inset>
+	</div>
 </Sidebar.Provider>
