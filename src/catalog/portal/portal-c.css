@@ -186,6 +186,9 @@ html:not(.dark) .portal-c .bg-neutral-900 .text-primary {
 	font-weight: 700;
 	margin-left: 2px;
 }
+.portal-c .pc-count--lg {
+	font-size: 44px;
+}
 .portal-c .pc-count--alert {
 	color: #8c1016;
 }
@@ -248,4 +251,39 @@ html:not(.dark) .portal-c .bg-neutral-900 .text-primary {
 	font-size: 40px;
 	line-height: 1.2;
 	color: #c0540a;
+}
+
+/* ヘッダー: ダーク補助02のブラウン地。社名はオレンジ、ほかは白文字・白アイコン */
+.portal-c .pc-header {
+	background: #401a09;
+	color: #fff;
+}
+.portal-c .pc-header *:not(img) {
+	color: #fff;
+}
+.portal-c .pc-header .pc-header__name,
+.portal-c .pc-header .pc-header__sub {
+	color: var(--pc-orange);
+}
+.portal-c .pc-header button:hover,
+.portal-c .pc-header a:hover {
+	background: rgb(255 255 255 / 0.12);
+}
+
+/* カードの見出し: 太字＋短いオレンジの線 */
+.portal-c .pc-card-title {
+	font-size: 18px;
+	font-weight: 900;
+	line-height: 1.4;
+	padding-bottom: 10px;
+	position: relative;
+}
+.portal-c .pc-card-title::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 28px;
+	height: 3px;
+	background: var(--pc-orange);
 }

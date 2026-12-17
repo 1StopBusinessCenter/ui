@@ -15,7 +15,8 @@ export const recommendations = [
 	{
 		date: '2026-03-02',
 		title: '税理士監修の記帳代行サービス。最大3万円キャッシュバック特典あり',
-		tone: 'linear-gradient(135deg,#8fd0ec,#4aa9d6)'
+		tone: 'linear-gradient(135deg,#8fd0ec,#4aa9d6)',
+		image: '/bookkeeping-1200x800.jpg'
 	},
 	{
 		date: '2026-01-26',

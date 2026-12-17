@@ -54,17 +54,17 @@
 	style="--sidebar-width: 16rem;"
 	class="portal-c -m-4 min-h-svh w-[calc(100%+2rem)]! flex-col"
 >
-	<header class="sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2 border-b bg-white px-4">
+	<header class="pc-header sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2 px-4">
 		<Sidebar.Trigger class="-ml-1 md:hidden" />
 		<div class="flex min-w-0 items-center gap-3">
 			<img
-				src="/1SBC_Oster_WhiteShirt_Transparent.svg"
+				src="/1SBC_Oster_WhiteShirt_Transparent.png"
 				alt="1SBC"
-				class="size-9 shrink-0 object-contain"
+				class="size-11 shrink-0 object-contain"
 			/>
 			<div class="hidden min-w-0 leading-tight sm:grid">
-				<span class="truncate text-sm font-bold">ワンストップビジネスセンター</span>
-				<span class="truncate text-xs text-muted-foreground">ワンストップ社内確認用</span>
+				<span class="pc-header__name truncate text-sm font-bold">ワンストップビジネスセンター</span>
+				<span class="pc-header__sub truncate text-xs">ワンストップ社内確認用</span>
 			</div>
 		</div>
 		{#if crumbs.length > 1}

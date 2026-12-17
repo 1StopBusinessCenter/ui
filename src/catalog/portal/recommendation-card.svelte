@@ -46,7 +46,7 @@
 					<span class="text-xs text-muted-foreground tabular-nums">{date}</span>
 				</div>
 			{:else}
-				<span class="text-xs text-muted-foreground tabular-nums">{kind}・開催日 {date}</span>
+				<span class="text-xs font-bold text-[#c0540a] tabular-nums">{kind}・開催日 {date}</span>
 			{/if}
 			<div class="flex items-start gap-2">
 				<p class="min-w-0 flex-1 text-sm leading-relaxed font-medium">{title}</p>

@@ -17,6 +17,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
+/** バーチャルオフィスを契約していない場合: マイメニューは出さない */
+export const NonContractor: Story = { args: { contractor: false } };
 export const Dark: Story = { globals: { mode: 'dark' } };
 export const ERP: Story = { globals: { brand: 'erp' } };
 export const ERPDark: Story = { globals: { brand: 'erp', mode: 'dark' } };

@@ -6,19 +6,18 @@
 	import LinkIcon from '@lucide/svelte/icons/link';
 	import GiftIcon from '@lucide/svelte/icons/gift';
 	import MailIcon from '@lucide/svelte/icons/mail';
-	import FileTextIcon from '@lucide/svelte/icons/file-text';
-	import CreditCardIcon from '@lucide/svelte/icons/credit-card';
-	import MapPinIcon from '@lucide/svelte/icons/map-pin';
-	import UsersIcon from '@lucide/svelte/icons/users';
 	import CalendarIcon from '@lucide/svelte/icons/calendar-days';
 	import StoreIcon from '@lucide/svelte/icons/store';
 	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
-	import PencilIcon from '@lucide/svelte/icons/pencil';
+	import PinIcon from '@lucide/svelte/icons/pin';
 	import { onMount, type Component } from 'svelte';
 	import PortalShell from './portal-shell.svelte';
 	import RecommendationCard from './recommendation-card.svelte';
 	import { recommendations } from './recommendations.js';
+
+	/** バーチャルオフィスの契約者か。契約者だけに「マイメニュー」を出す */
+	let { contractor = true }: { contractor?: boolean } = $props();
 
 	/** 最新のお知らせ（1件目だけ実際の文面。2件目以降は切り替えの見本） */
 	const notices = [
@@ -99,12 +98,11 @@
 		{ title: '契約者特典一覧', icon: GiftIcon },
 		{ title: 'お問い合わせ', icon: MailIcon }
 	];
-	/** マイページ */
-	const myMenu: { title: string; icon: Component }[] = [
-		{ title: '契約情報', icon: FileTextIcon },
-		{ title: '請求・お支払い', icon: CreditCardIcon },
-		{ title: '住所・転送先', icon: MapPinIcon },
-		{ title: 'メンバー', icon: UsersIcon }
+	/** マイメニュー: ご契約の状態（見本の値） */
+	const contract = [
+		{ label: '契約拠点', value: '渋谷店' },
+		{ label: '契約更新日', value: '2027.03.31' },
+		{ label: 'ご利用中のサービス', value: '3件' }
 	];
 	const pinned: { title: string; icon: Component }[] = [
 		{ title: '郵便物', icon: MailIcon },
@@ -187,6 +185,7 @@
 		<Card.Root class="rounded-3xl border border-(--pc-line) py-5 ring-0">
 			<Card.Content class="flex items-center gap-3">
 				<h2 class="sr-only">お知らせ</h2>
+				<span class="pc-chip pc-chip--orange pc-chip--lg mr-2 shrink-0">お知らせ</span>
 				<!-- 数秒ごとに、1件ずつ縦に切り替わる。ホバー/フォーカス中は止まる -->
 				<div
 					role="group"
@@ -208,7 +207,6 @@
 								aria-hidden={i === noticeIndex ? undefined : 'true'}
 								class="flex h-10 min-w-0 shrink-0 items-center gap-3 rounded-lg px-1 hover:bg-muted"
 							>
-								<span class="pc-chip pc-chip--orange pc-chip--lg mr-2 shrink-0">お知らせ</span>
 								<span class="text-sm text-muted-foreground tabular-nums">{n.date}</span>
 								<span class="min-w-0 flex-1 truncate text-sm font-medium">{n.title}</span>
 							</a>
@@ -219,24 +217,92 @@
 			</Card.Content>
 		</Card.Root>
 
-		<!-- サービスから探す（4列の格子） -->
-		<ul class="grid grid-cols-2 gap-3 md:grid-cols-4">
-			{#each finder as f (f.title)}
-				<li>
-					<a
-						href="#main"
-						class="group/f flex h-full flex-col items-center gap-3 rounded-3xl border border-(--pc-line) bg-white p-5 text-center transition-colors hover:bg-(--pc-beige-dark)"
-					>
-						<span
-							class="flex size-14 items-center justify-center rounded-full bg-(--pc-yellow) text-black"
-						>
-							<f.icon class="size-7" strokeWidth={2.5} />
-						</span>
-						<span class="text-sm font-bold">{f.title}</span>
-					</a>
-				</li>
-			{/each}
-		</ul>
+		{#if contractor}
+			<!-- ================= マイページ（コーポレート寄り・静か）================= -->
+			<section
+				class="flex flex-col gap-5 rounded-3xl bg-(--pc-beige-dark) p-5 md:p-8"
+				aria-labelledby="zone-my"
+			>
+				<div>
+					<p class="pc-label">MY MENU</p>
+					<h2 id="zone-my" class="text-2xl font-black">マイメニュー</h2>
+				</div>
+
+				<div class="grid gap-4 lg:grid-cols-2">
+					<!-- ① ご契約の状態（値は見本）。②と、上段・区切り線・ボタンの高さをそろえる -->
+					<Card.Root>
+						<Card.Header>
+							<Card.Title class="pc-card-title">ご契約の状態</Card.Title>
+						</Card.Header>
+						<Card.Content class="flex flex-1 flex-col gap-4">
+							<div class="flex min-h-16 flex-col justify-end gap-1">
+								<span class="text-sm text-muted-foreground">ご契約中のプラン</span>
+								<span class="text-xl leading-snug font-black">バーチャルオフィス プレミアム</span>
+							</div>
+							<dl class="grid grid-cols-3 gap-3 border-t border-border pt-4 text-sm">
+								{#each contract as c (c.label)}
+									<div class="flex flex-col gap-1">
+										<dt class="text-xs text-muted-foreground">{c.label}</dt>
+										<dd class="font-bold">{c.value}</dd>
+									</div>
+								{/each}
+							</dl>
+							<div class="mt-auto pt-3">
+								<Button variant="outline" size="sm" class="h-9 px-5 text-[13px]"
+									>契約情報を見る<ChevronRightIcon /></Button
+								>
+							</div>
+						</Card.Content>
+					</Card.Root>
+
+					<!-- ② 郵便物 -->
+					<Card.Root>
+						<Card.Header>
+							<Card.Title class="pc-card-title">郵便物</Card.Title>
+						</Card.Header>
+						<Card.Content class="flex flex-1 flex-col gap-4">
+							<div class="flex min-h-16 items-end justify-between gap-3">
+								<span class="text-sm text-muted-foreground">指示が必要なもの</span>
+								<span class="pc-count pc-count--alert pc-count--lg">4<small>件</small></span>
+							</div>
+							<div class="flex items-end justify-between gap-3 border-t border-border pt-4">
+								<span class="text-sm text-muted-foreground">無料転送</span>
+								<span class="pc-count pc-count--lg">0<small>件</small></span>
+							</div>
+							<div class="mt-auto pt-3">
+								<Button variant="outline" size="sm" class="h-9 px-5 text-[13px]"
+									>郵便物を確認する<ChevronRightIcon /></Button
+								>
+							</div>
+						</Card.Content>
+					</Card.Root>
+				</div>
+
+				<!-- ピン留め -->
+				<div class="flex flex-col gap-3">
+					<div class="flex flex-wrap items-center justify-between gap-2">
+						<h3 class="text-base font-black">ピン留めしたサービス</h3>
+						<Button variant="outline" size="sm"><PinIcon />ピン留めを編集</Button>
+					</div>
+					<ul class="flex flex-wrap gap-2">
+						{#each pinned as p (p.title)}
+							<li>
+								<a
+									href="#main"
+									class="group/pin inline-flex h-14 min-w-56 items-center gap-3 rounded-full border border-black bg-white pr-5 pl-6 text-base font-bold transition-colors hover:border-[#c0540a] hover:bg-[#c0540a] hover:text-white motion-safe:transition-transform motion-safe:hover:-translate-y-0.5"
+								>
+									<p.icon class="size-5 shrink-0" />
+									<span class="min-w-0 flex-1">{p.title}</span>
+									<ArrowRightIcon
+										class="size-5 shrink-0 motion-safe:transition-transform motion-safe:group-hover/pin:translate-x-1"
+									/>
+								</a>
+							</li>
+						{/each}
+					</ul>
+				</div>
+			</section>
+		{/if}
 
 		<!-- おすすめ情報一覧 -->
 		<div class="flex flex-col gap-4" role="group" aria-labelledby="rec-list">
@@ -260,80 +326,22 @@
 		</div>
 	</section>
 
-	<!-- ================= マイページ（コーポレート寄り・静か）================= -->
-	<section
-		class="flex flex-col gap-5 rounded-3xl bg-(--pc-beige-dark) p-5 md:p-8"
-		aria-labelledby="zone-my"
-	>
-		<div>
-			<p class="pc-label">MY PAGE</p>
-			<h2 id="zone-my" class="text-2xl font-black">マイページ</h2>
-			<p class="mt-1 text-sm text-muted-foreground">ご契約の状況を、まとめて確認できます。</p>
-		</div>
-
-		<div class="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-			<div class="flex flex-col gap-4">
-				<Card.Root>
-					<Card.Header>
-						<Card.Title class="text-base">郵便物</Card.Title>
-					</Card.Header>
-					<Card.Content class="flex flex-col gap-4">
-						<div class="grid grid-cols-2 gap-4">
-							<div class="flex flex-col gap-1">
-								<span class="text-sm text-muted-foreground">指示が必要なもの</span>
-								<span class="pc-count pc-count--alert">4<small>件</small></span>
-							</div>
-							<div class="flex flex-col gap-1">
-								<span class="text-sm text-muted-foreground">無料転送</span>
-								<span class="pc-count">0<small>件</small></span>
-							</div>
-						</div>
-						<div><Button variant="outline" size="sm">郵便物を確認する</Button></div>
-					</Card.Content>
-				</Card.Root>
-			</div>
-
-			<Card.Root>
-				<Card.Header>
-					<Card.Title class="text-base">マイメニュー</Card.Title>
-				</Card.Header>
-				<Card.Content>
-					<ul class="flex flex-col">
-						{#each myMenu as m (m.title)}
-							<li class="border-t border-border first:border-t-0">
-								<a
-									href="#main"
-									class="flex items-center gap-3 py-3.5 text-sm font-bold hover:text-black/70"
-								>
-									<m.icon class="size-5 shrink-0" />
-									<span class="min-w-0 flex-1">{m.title}</span>
-									<ChevronRightIcon class="size-4 shrink-0 text-muted-foreground" />
-								</a>
-							</li>
-						{/each}
-					</ul>
-				</Card.Content>
-			</Card.Root>
-		</div>
-
-		<!-- ピン留め -->
-		<div class="flex flex-col gap-3">
-			<div class="flex flex-wrap items-center justify-between gap-2">
-				<h3 class="text-base font-black">ピン留めしたサービス</h3>
-				<Button variant="outline" size="sm"><PencilIcon />ピン留めを編集</Button>
-			</div>
-			<ul class="flex flex-wrap gap-2">
-				{#each pinned as p (p.title)}
-					<li>
-						<a
-							href="#main"
-							class="inline-flex items-center gap-2 rounded-full border border-black bg-white px-4 py-2 text-sm font-bold hover:bg-black hover:text-white"
-						>
-							<p.icon class="size-4" />{p.title}
-						</a>
-					</li>
-				{/each}
-			</ul>
-		</div>
-	</section>
+	<!-- サービスから探す（4列の格子）。いったん、一番下に置く -->
+	<ul aria-label="サービスから探す" class="grid grid-cols-2 gap-3 md:grid-cols-4">
+		{#each finder as f (f.title)}
+			<li>
+				<a
+					href="#main"
+					class="group/f flex h-full flex-col items-center gap-3 rounded-3xl border border-(--pc-line) bg-white p-5 text-center transition-colors hover:bg-(--pc-beige-dark)"
+				>
+					<span
+						class="flex size-14 items-center justify-center rounded-full bg-(--pc-yellow) text-black"
+					>
+						<f.icon class="size-7" strokeWidth={2.5} />
+					</span>
+					<span class="text-sm font-bold">{f.title}</span>
+				</a>
+			</li>
+		{/each}
+	</ul>
 </PortalShell>
