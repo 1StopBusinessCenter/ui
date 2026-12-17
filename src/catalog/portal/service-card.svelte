@@ -2,7 +2,9 @@
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
 	import type { Service } from './services.js';
 
-	let { s, soon = false }: { s: Service; soon?: boolean } = $props();
+	/** soon: 近日公開 / inUse: ご利用中。アイコンの背景色をセクションごとに分ける */
+	let { s, soon = false, inUse = false }: { s: Service; soon?: boolean; inUse?: boolean } =
+		$props();
 </script>
 
 <li>
@@ -13,7 +15,9 @@
 		<span
 			class="flex size-14 shrink-0 items-center justify-center rounded-full text-black {soon
 				? 'bg-(--pc-beige-dark)'
-				: 'bg-[#fff1dc]'}"
+				: inUse
+					? 'bg-[#e1f3e4]'
+					: 'bg-[#fffbd1]'}"
 		>
 			<s.icon class="size-7" strokeWidth={1.5} />
 		</span>

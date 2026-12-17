@@ -19,8 +19,8 @@ export type Service = {
 	release?: string;
 };
 
-/** 今すぐ使えるサービス（文面は、現在のポータルと同じ） */
-export const available: Service[] = [
+/** ご利用中のサービス（見本。契約しているサービスの例。文面は、現在のポータルと同じ） */
+export const inUse: Service[] = [
 	{
 		title: 'バーチャルオフィス',
 		text: '自宅の住所を出さずに、事業用の住所が持てます。',
@@ -30,7 +30,11 @@ export const available: Service[] = [
 		title: '郵便物',
 		text: '届いた郵便を、オフィスに行かずに確認・受け取りできます。',
 		icon: MailIcon
-	},
+	}
+];
+
+/** 今すぐ使えるサービスのうち、ご利用中ではないもの（文面は、現在のポータルと同じ） */
+export const available: Service[] = [
 	{ title: '会議室', text: '来客や商談の場所に困りません。', icon: CalendarIcon },
 	{
 		title: '電話転送',

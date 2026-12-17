@@ -1,7 +1,7 @@
 <script lang="ts">
 	import PortalShell from './portal-shell.svelte';
 	import ServiceCard from './service-card.svelte';
-	import { available, comingSoon } from './services.js';
+	import { available, comingSoon, inUse } from './services.js';
 </script>
 
 <PortalShell current="サービス" crumbs={[{ label: 'ホーム' }, { label: 'サービス' }]}>
@@ -27,7 +27,20 @@
 
 	<h1 class="text-2xl font-black">サービス</h1>
 
-	<section class="flex flex-col gap-4" aria-labelledby="svc-available">
+	<!-- 一番上: ご利用中のサービス（契約しているもの） -->
+	<section class="flex flex-col gap-4" aria-labelledby="svc-in-use">
+		<div>
+			<p class="pc-label">IN USE</p>
+			<h2 id="svc-in-use" class="text-xl font-black">ご利用中のサービス</h2>
+		</div>
+		<ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+			{#each inUse as s (s.title)}
+				<ServiceCard {s} inUse />
+			{/each}
+		</ul>
+	</section>
+
+	<section class="mt-8 flex flex-col gap-4" aria-labelledby="svc-available">
 		<div>
 			<p class="pc-label">SERVICES</p>
 			<h2 id="svc-available" class="text-xl font-black">ご利用いただけるサービス</h2>
@@ -39,7 +52,7 @@
 		</ul>
 	</section>
 
-	<section class="flex flex-col gap-4" aria-labelledby="svc-soon">
+	<section class="mt-8 flex flex-col gap-4" aria-labelledby="svc-soon">
 		<div>
 			<p class="pc-label">COMING SOON</p>
 			<h2 id="svc-soon" class="text-xl font-black">近日公開のサービス</h2>

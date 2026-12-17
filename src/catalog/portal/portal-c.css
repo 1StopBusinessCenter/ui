@@ -116,6 +116,46 @@ html:not(.dark) .portal-c .bg-neutral-900 .text-primary {
 	border-color: var(--pc-yellow);
 	color: #000;
 }
+/* ダーク地のスライド（1SBC Bots）。黒地、オレンジの光と同心円。コンテンツは前面に出す */
+.portal-c .pc-slide--dark {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	border-color: #2a2a2a;
+	background-image:
+		radial-gradient(circle at 78% 50%, rgb(235 130 28 / 0.3), transparent 55%),
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' fill='none'%3E%3Ccircle cx='300' cy='150' r='96' stroke='%23eb821c' stroke-width='1.5'/%3E%3Ccircle cx='300' cy='150' r='140' stroke='%23ffffff' stroke-opacity='.14'/%3E%3Ccircle cx='300' cy='150' r='190' stroke='%23ffffff' stroke-opacity='.09'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-size:
+		100% 100%,
+		cover;
+	background-position:
+		center,
+		right center;
+}
+@media (max-width: 767px) {
+	/* スマホは縦積みで文字と重なるため、輪は出さず、オレンジの光だけにする */
+	.portal-c .pc-slide--dark {
+		background-image: radial-gradient(circle at 50% 78%, rgb(235 130 28 / 0.3), transparent 60%);
+	}
+}
+.portal-c .pc-chip--on-dark {
+	background: transparent;
+	border-color: var(--pc-orange);
+	color: var(--pc-orange);
+}
+.portal-c .pc-btn.pc-btn--on-dark {
+	background: transparent;
+	border-color: #fff;
+	color: #fff;
+}
+.portal-c a:hover .pc-btn.pc-btn--on-dark,
+.portal-c .pc-btn.pc-btn--on-dark:hover {
+	background: var(--pc-orange);
+	border-color: var(--pc-orange);
+	color: #000;
+	opacity: 1;
+}
 .portal-c .pc-chip--sm {
 	padding: 0 8px;
 }
@@ -164,6 +204,38 @@ html:not(.dark) .portal-c .bg-neutral-900 .text-primary {
 .portal-c .pc-btn--outline {
 	background: #fff;
 	border-color: #000;
+}
+/* ホバー/キーボードフォーカスで、背景が濃い茶色、文字が白に変わる。動きを減らす設定では、色だけ変える */
+.portal-c .pc-btn.pc-btn--outline {
+	transition:
+		background-color 0.2s,
+		color 0.2s,
+		border-color 0.2s;
+}
+.portal-c .pc-btn.pc-btn--outline:hover,
+.portal-c .pc-btn.pc-btn--outline:focus-visible {
+	background: var(--pc-dark);
+	border-color: var(--pc-dark);
+	color: #fff;
+	opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.portal-c .pc-btn.pc-btn--outline {
+		transition:
+			background-color 0.2s,
+			color 0.2s,
+			border-color 0.2s,
+			transform 0.2s;
+	}
+	.portal-c .pc-btn.pc-btn--outline:hover {
+		transform: translateY(-2px);
+	}
+	.portal-c .pc-btn.pc-btn--outline svg {
+		transition: transform 0.2s;
+	}
+	.portal-c .pc-btn.pc-btn--outline:hover svg {
+		transform: translateX(4px);
+	}
 }
 .portal-c .pc-date {
 	font-size: 13px;
@@ -264,6 +336,42 @@ html:not(.dark) .portal-c .bg-neutral-900 .text-primary {
 .portal-c .pc-header .pc-header__name,
 .portal-c .pc-header .pc-header__sub {
 	color: var(--pc-orange);
+}
+/* ヘッダーのタグライン: 表示時に1文字ずつ下から現れ、そのあと文字が波のように軽く上下に跳ねる。
+   動きを減らす設定では、動かさず白のまま */
+.portal-c .pc-tagline__c {
+	display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.portal-c .pc-tagline__c {
+		animation:
+			pc-tagline-in 0.6s ease-out both,
+			pc-tagline-wave 4.5s ease-in-out infinite;
+		animation-delay:
+			calc(var(--i) * 45ms),
+			calc(1.8s + var(--i) * 80ms);
+	}
+}
+@keyframes pc-tagline-in {
+	from {
+		opacity: 0;
+		transform: translateY(10px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+/* 入場は transform、波は translate で動かし、2つが干渉しないようにする */
+@keyframes pc-tagline-wave {
+	0%,
+	35%,
+	100% {
+		translate: 0 0;
+	}
+	15% {
+		translate: 0 -4px;
+	}
 }
 .portal-c .pc-header button:hover,
 .portal-c .pc-header a:hover {

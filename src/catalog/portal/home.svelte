@@ -17,7 +17,7 @@
 	import { pinned } from './pinned.js';
 	import ServiceCard from './service-card.svelte';
 	import { go } from './nav.js';
-	import { available, comingSoon } from './services.js';
+	import { available, comingSoon, inUse } from './services.js';
 
 	/** バーチャルオフィスの契約者か。契約者だけに「マイメニュー」を出す */
 	let { contractor = true }: { contractor?: boolean } = $props();
@@ -73,6 +73,9 @@
 			date: '2026年8月1日（土）',
 			text: '追加でご契約いただく方への、会員向けのキャンペーンです。',
 			cta: '詳細を見る',
+			card: '#e6f1fb',
+			dark: false,
+			accent: '',
 			bg: 'transparent',
 			fg: '#000',
 			big: '0',
@@ -85,11 +88,14 @@
 		},
 		{
 			chip: 'pc-chip--yellow',
-			label: '友人紹介',
+			label: '友人・知人ご紹介キャンペーン',
 			title: '友人紹介でAmazonギフトカード30,000円プレゼント！',
 			date: '2026年8月1日（土）',
 			text: '紹介した方も、された方も、特典あり。',
 			cta: '紹介リンクを作る',
+			card: '#fffbd1',
+			dark: false,
+			accent: '',
 			bg: 'transparent',
 			fg: '#000',
 			big: '',
@@ -101,14 +107,17 @@
 			gift: '/gift.png'
 		},
 		{
-			chip: 'pc-chip--yellow',
+			chip: 'pc-chip--on-dark',
 			label: 'NEW',
 			title: '第1弾は、1SBC Bots。あなたの仕事に、AIアシスタントを。',
 			date: '12月24日 公開予定',
 			text: 'ワンストップビジネスセンターの会員向けに、業務を手伝うAIボットを順次お届けします。',
 			cta: '公開予定のアプリを見る',
-			bg: '#f1eee7',
-			fg: '#000',
+			card: '#0c0c0c',
+			dark: true,
+			accent: 'あなたの仕事に、AIアシスタントを。',
+			bg: 'transparent',
+			fg: '#fff',
 			big: '',
 			unit: '',
 			cap: '',
@@ -134,7 +143,11 @@
 	];
 </script>
 
-<PortalShell current="ホーム" crumbs={[{ label: 'ホーム' }]}>
+<PortalShell
+	current="ホーム"
+	crumbs={[{ label: 'ホーム' }]}
+	tagline="ビジネスに必要なサービスをワンストップでご提供"
+>
 	<!-- ================= 売り場（サービス寄り）================= -->
 	<section class="flex flex-col gap-5" aria-labelledby="zone-shop">
 		<h2 id="zone-shop" class="sr-only">いま使える特典・サービス</h2>
@@ -151,13 +164,22 @@
 					{#each slides as sl (sl.title)}
 						<Carousel.Item class="basis-[88%] pl-4 md:basis-[80%]">
 							<div
-								class="grid h-full gap-6 rounded-[40px] border border-(--pc-line) bg-white p-6 md:grid-cols-[1.1fr_1fr] md:items-center md:gap-10 md:rounded-[56px] md:p-10"
+								class="grid h-full gap-6 rounded-[40px] border border-(--pc-line) p-6 md:grid-cols-[1.1fr_1fr] md:items-center md:gap-10 md:rounded-[56px] md:p-10 {sl.dark
+									? 'pc-slide--dark'
+									: ''}"
+								style="background-color:{sl.card}; {sl.dark ? 'color:#fff;' : ''}"
 							>
 								<div class="flex flex-col items-start gap-4">
 									<span class="pc-chip {sl.chip}">{sl.label}</span>
-									<h3 class="text-xl leading-snug font-black md:text-2xl">{sl.title}</h3>
-									<p class="text-sm leading-relaxed font-bold">{sl.date}</p>
-									<p class="text-sm leading-relaxed">{sl.text}</p>
+									<h3 class="text-[22px] leading-snug font-black md:text-[26px]">
+										{#if sl.accent}{sl.title.replace(sl.accent, '')}<span class="text-(--pc-orange)"
+												>{sl.accent}</span
+											>{:else}{sl.title}{/if}
+									</h3>
+									<p class="text-sm leading-relaxed font-bold {sl.dark ? 'text-[#d6d6d6]' : ''}">
+										{sl.date}
+									</p>
+									<p class="text-sm leading-relaxed {sl.dark ? 'text-[#d6d6d6]' : ''}">{sl.text}</p>
 									{#if sl.gift}
 										<div class="flex items-center gap-3">
 											<p class="text-lg leading-snug font-bold">
@@ -165,7 +187,9 @@
 											</p>
 										</div>
 									{/if}
-									<a href="#main" class="pc-btn pc-btn--outline"
+									<a
+										href="#main"
+										class="pc-btn {sl.dark ? 'pc-btn--on-dark' : 'pc-btn--outline'}"
 										>{sl.cta}<ArrowRightIcon class="size-4" /></a
 									>
 								</div>
@@ -243,14 +267,26 @@
 
 		<!-- サービス: 主なサービス3件と近日公開3件。一覧は「サービス」ページへ -->
 		<section class="mt-10 flex flex-col gap-6" aria-labelledby="zone-svc">
-			<div>
-				<p class="pc-label">SERVICES</p>
-				<h2 id="zone-svc" class="text-2xl font-black">サービス</h2>
+			<div class="flex flex-wrap items-end justify-between gap-2">
+				<div>
+					<p class="pc-label">SERVICES</p>
+					<h2 id="zone-svc" class="text-2xl font-black">おすすめサービス</h2>
+				</div>
+				<Button
+					variant="link"
+					size="sm"
+					class="group/all gap-1.5 text-sm font-bold text-black hover:text-black"
+					href="?path=/story/portal-services--default"
+					onclick={(e: MouseEvent) => go(e, 'portal-services--default')}
+					>一覧を見る<ArrowRightIcon
+						class="size-4 text-(--pc-orange) motion-safe:transition-transform motion-safe:group-hover/all:translate-x-1"
+					/></Button
+				>
 			</div>
 			<div>
 				<ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-					{#each available.slice(0, 3) as s (s.title)}
-						<ServiceCard {s} />
+					{#each [...inUse, ...available].slice(0, 3) as s (s.title)}
+						<ServiceCard {s} inUse={inUse.includes(s)} />
 					{/each}
 					{#each comingSoon.slice(0, 3) as s (s.title)}
 						<ServiceCard {s} soon />
@@ -276,7 +312,14 @@
 					<p class="pc-label">RECOMMEND</p>
 					<h2 id="rec-list" class="text-2xl font-black">おすすめ情報一覧</h2>
 				</div>
-				<Button variant="link" size="sm">すべて見る</Button>
+				<Button
+					variant="link"
+					size="sm"
+					class="group/all gap-1.5 text-sm font-bold text-black hover:text-black"
+					>一覧を見る<ArrowRightIcon
+						class="size-4 text-(--pc-orange) motion-safe:transition-transform motion-safe:group-hover/all:translate-x-1"
+					/></Button
+				>
 			</div>
 			<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 				{#each recommendations as r (r.title)}
@@ -284,13 +327,24 @@
 						<RecommendationCard
 							date={r.date}
 							title={r.title}
+							description={r.description}
 							tone={r.tone}
 							image={r.image}
-							badge={false}
 						/>
 					</li>
 				{/each}
 			</ul>
+			<!-- サービスの「サービス一覧を見る」と同じ見た目のボタン -->
+			<div class="mt-2 flex justify-center">
+				<Button
+					size="lg"
+					class="h-14 min-w-72 rounded-full bg-[#c0540a] px-10 text-base font-black text-white hover:bg-[#8f3f08] focus-visible:ring-[#c0540a]/40 motion-safe:transition-transform motion-safe:hover:-translate-y-0.5"
+					href="?path=/story/portal-recommendations--default"
+					onclick={(e: MouseEvent) => go(e, 'portal-recommendations--default')}
+				>
+					おすすめ情報一覧を見る<ArrowRightIcon />
+				</Button>
+			</div>
 		</div>
 
 		{#if contractor}
@@ -306,7 +360,7 @@
 
 				<div class="grid gap-4 lg:grid-cols-2">
 					<!-- ① ご契約の状態（値は見本）。②と、上段・区切り線・ボタンの高さをそろえる -->
-					<Card.Root>
+					<Card.Root class="border border-(--pc-line) ring-0">
 						<Card.Header>
 							<Card.Title class="pc-card-title">ご契約の状態</Card.Title>
 						</Card.Header>
@@ -332,7 +386,7 @@
 					</Card.Root>
 
 					<!-- ② 郵便物 -->
-					<Card.Root>
+					<Card.Root class="border border-(--pc-line) ring-0">
 						<Card.Header>
 							<Card.Title class="pc-card-title">郵便物</Card.Title>
 						</Card.Header>
@@ -365,7 +419,7 @@
 							<li>
 								<a
 									href="#main"
-									class="group/pin inline-flex h-14 min-w-56 items-center gap-3 rounded-full border border-black bg-white pr-5 pl-6 text-base font-bold transition-colors hover:border-[#c0540a] hover:bg-[#c0540a] hover:text-white motion-safe:transition-transform motion-safe:hover:-translate-y-0.5"
+									class="group/pin inline-flex h-14 min-w-56 items-center gap-3 rounded-full border-2 border-black bg-white pr-5 pl-6 text-base font-bold transition-colors hover:border-[#c0540a] hover:bg-[#c0540a] hover:text-white motion-safe:transition-transform motion-safe:hover:-translate-y-0.5"
 								>
 									<p.icon class="size-5 shrink-0" />
 									<span class="min-w-0 flex-1">{p.title}</span>

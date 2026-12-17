@@ -12,6 +12,7 @@
 	import FileTextIcon from '@lucide/svelte/icons/file-text';
 	import CreditCardIcon from '@lucide/svelte/icons/credit-card';
 	import MapPinIcon from '@lucide/svelte/icons/map-pin';
+	import PinIcon from '@lucide/svelte/icons/pin';
 	import ForwardIcon from '@lucide/svelte/icons/forward';
 	import UsersIcon from '@lucide/svelte/icons/users';
 	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
@@ -27,12 +28,19 @@
 	/**
 	 * 会員ポータル共通の枠（左メニュー＋上部バー）。
 	 * current: 左メニューで選択中の項目名 / crumbs: パンくず（最後が現在のページ）
+	 * tagline: パンくずの位置に出すタグライン（トップページだけで指定する）
 	 */
 	let {
 		current = 'ホーム',
 		crumbs = [{ label: 'ホーム' }],
+		tagline = '',
 		children
-	}: { current?: string; crumbs?: { label: string }[]; children?: Snippet } = $props();
+	}: {
+		current?: string;
+		crumbs?: { label: string }[];
+		tagline?: string;
+		children?: Snippet;
+	} = $props();
 
 	type Item = { title: string; icon: Component; children?: string[]; story?: string };
 	const portal: Item[] = [
@@ -69,7 +77,17 @@
 				<span class="pc-header__sub truncate text-xs">ワンストップ社内確認用</span>
 			</div>
 		</div>
-		{#if crumbs.length > 1}
+		{#if tagline}
+			<p
+				class="pc-tagline ml-7 line-clamp-2 min-w-0 text-xs leading-tight font-bold text-white md:ml-9 md:line-clamp-1 md:text-base"
+				aria-label={tagline}
+			>
+				<!-- 1文字ずつ動かすため分割。読み上げは aria-label の全文で行う -->
+				{#each [...tagline] as ch, i (i)}<span class="pc-tagline__c" style="--i:{i}" aria-hidden="true"
+						>{ch}</span
+					>{/each}
+			</p>
+		{:else if crumbs.length > 1}
 			<Breadcrumb.Root class="ml-4">
 				<Breadcrumb.List>
 					{#each crumbs as crumb, i (crumb.label)}
@@ -177,8 +195,8 @@
 				<Sidebar.Group
 					class="mx-2 mt-2 mb-2 w-auto rounded-[10px] bg-[#fff1dc] p-2 group-data-[collapsible=icon]:mx-0 group-data-[collapsible=icon]:bg-transparent"
 				>
-					<Sidebar.GroupLabel class="font-bold text-[#a84708]"
-						>ピン留めしたサービス</Sidebar.GroupLabel
+					<Sidebar.GroupLabel class="justify-between font-bold text-[#a84708]"
+						>ピン留めしたサービス<PinIcon class="size-3.5 shrink-0" aria-hidden="true" /></Sidebar.GroupLabel
 					>
 					<Sidebar.GroupContent>
 						<Sidebar.Menu class="max-h-60 gap-0.5! overflow-x-hidden overflow-y-auto">
