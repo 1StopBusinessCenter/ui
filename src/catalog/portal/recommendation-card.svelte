@@ -29,16 +29,23 @@
 	class="group/rec block rounded-4xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
 >
 	<Card.Root class="h-full gap-0 py-0 transition-shadow group-hover/rec:shadow-lg">
-		{#if image}
-			<img src={image} alt="" class="aspect-[3/2] w-full object-cover" />
-		{:else}
-			<div
-				class="aspect-[3/2] w-full"
-				style={`background:${tone}`}
-				role="img"
-				aria-label="サムネイル（見本）"
-			></div>
-		{/if}
+		<!-- マウスを乗せると、画像がゆっくり拡大する（枠からは、はみ出さない）。動きを減らす設定では、拡大しない -->
+		<div class="overflow-hidden">
+			{#if image}
+				<img
+					src={image}
+					alt=""
+					class="aspect-[3/2] w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover/rec:scale-110 motion-safe:group-focus-visible/rec:scale-110"
+				/>
+			{:else}
+				<div
+					class="aspect-[3/2] w-full motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out motion-safe:group-hover/rec:scale-110"
+					style={`background:${tone}`}
+					role="img"
+					aria-label="サムネイル（見本）"
+				></div>
+			{/if}
+		</div>
 		<div class="flex flex-col gap-2 p-4">
 			{#if badge}
 				<div class="flex items-center gap-2">

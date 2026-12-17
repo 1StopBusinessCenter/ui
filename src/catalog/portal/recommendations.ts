@@ -21,16 +21,19 @@ export const recommendations = [
 	{
 		date: '2026-01-26',
 		title: 'Visa最上位ランクカード。当社ユーザー限定3万円相当含む、最大13万円相当付与の特典あり！',
-		tone: 'linear-gradient(135deg,#8a7a78,#3a4256)'
+		tone: 'linear-gradient(135deg,#8a7a78,#3a4256)',
+		image: '/visa.jpg'
 	},
 	{
 		date: '2026-01-26',
 		title: 'ポイント特化型プラチナカード。当サイト経由の入会で最大81,600円相当付与の特典あり！',
-		tone: 'linear-gradient(135deg,#4a4a4a,#1c1c1c)'
+		tone: 'linear-gradient(135deg,#4a4a4a,#1c1c1c)',
+		image: '/platinum.jpg'
 	},
 	{
 		date: '2025-11-30',
 		title: '【開設者向けに特典あり】三井住友銀行の法人ネット口座「Trunk」',
-		tone: 'linear-gradient(135deg,#3f6b4f,#1f3d2c)'
+		tone: 'linear-gradient(135deg,#3f6b4f,#1f3d2c)',
+		image: '/trunk.jpg'
 	}
 ];

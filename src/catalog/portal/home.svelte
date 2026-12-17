@@ -6,15 +6,18 @@
 	import LinkIcon from '@lucide/svelte/icons/link';
 	import GiftIcon from '@lucide/svelte/icons/gift';
 	import MailIcon from '@lucide/svelte/icons/mail';
-	import CalendarIcon from '@lucide/svelte/icons/calendar-days';
-	import StoreIcon from '@lucide/svelte/icons/store';
 	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
 	import ArrowRightIcon from '@lucide/svelte/icons/arrow-right';
 	import PinIcon from '@lucide/svelte/icons/pin';
 	import { onMount, type Component } from 'svelte';
+	import type { CarouselAPI } from '#lib/components/ui/carousel/context.js';
 	import PortalShell from './portal-shell.svelte';
 	import RecommendationCard from './recommendation-card.svelte';
 	import { recommendations } from './recommendations.js';
+	import { pinned } from './pinned.js';
+	import ServiceCard from './service-card.svelte';
+	import { go } from './nav.js';
+	import { available, comingSoon } from './services.js';
 
 	/** バーチャルオフィスの契約者か。契約者だけに「マイメニュー」を出す */
 	let { contractor = true }: { contractor?: boolean } = $props();
@@ -34,6 +37,31 @@
 			if (!paused) noticeIndex = (noticeIndex + 1) % notices.length;
 		}, 4000);
 		return () => clearInterval(t);
+	});
+
+	/** スライドショーの自動送り: 6秒ごとに、右から左へ流れる。ホバー/フォーカス中は止まる */
+	let slideApi = $state<CarouselAPI>();
+	$effect(() => {
+		const api = slideApi;
+		if (!api || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		let hold = false;
+		const root = api.rootNode();
+		const on = () => (hold = true);
+		const off = () => (hold = false);
+		const events = [
+			['mouseenter', on],
+			['mouseleave', off],
+			['focusin', on],
+			['focusout', off]
+		] as const;
+		for (const [e, f] of events) root.addEventListener(e, f);
+		const t = setInterval(() => {
+			if (!hold) api.scrollNext();
+		}, 6000);
+		return () => {
+			clearInterval(t);
+			for (const [e, f] of events) root.removeEventListener(e, f);
+		};
 	});
 
 	/** スライドショー（左=文、右=画像。画像は仮置き。Botsだけ公式キャラの画像） */
@@ -104,11 +132,6 @@
 		{ label: '契約更新日', value: '2027.03.31' },
 		{ label: 'ご利用中のサービス', value: '3件' }
 	];
-	const pinned: { title: string; icon: Component }[] = [
-		{ title: '郵便物', icon: MailIcon },
-		{ title: '会議室', icon: CalendarIcon },
-		{ title: 'ワンストップモール', icon: StoreIcon }
-	];
 </script>
 
 <PortalShell current="ホーム" crumbs={[{ label: 'ホーム' }]}>
@@ -120,6 +143,7 @@
 		<div class="flex flex-col items-center gap-6">
 			<Carousel.Root
 				opts={{ align: 'center', loop: true }}
+				setApi={(a) => (slideApi = a)}
 				class="w-full"
 				aria-label="特典・サービスのスライドショー"
 			>
@@ -217,10 +241,62 @@
 			</Card.Content>
 		</Card.Root>
 
+		<!-- サービス: 主なサービス3件と近日公開3件。一覧は「サービス」ページへ -->
+		<section class="mt-10 flex flex-col gap-6" aria-labelledby="zone-svc">
+			<div>
+				<p class="pc-label">SERVICES</p>
+				<h2 id="zone-svc" class="text-2xl font-black">サービス</h2>
+			</div>
+			<div>
+				<ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+					{#each available.slice(0, 3) as s (s.title)}
+						<ServiceCard {s} />
+					{/each}
+					{#each comingSoon.slice(0, 3) as s (s.title)}
+						<ServiceCard {s} soon />
+					{/each}
+				</ul>
+			</div>
+			<div class="flex justify-center">
+				<Button
+					size="lg"
+					class="h-14 min-w-72 rounded-full bg-[#c0540a] px-10 text-base font-black text-white hover:bg-[#8f3f08] focus-visible:ring-[#c0540a]/40 motion-safe:transition-transform motion-safe:hover:-translate-y-0.5"
+					href="?path=/story/portal-services--default"
+					onclick={(e: MouseEvent) => go(e, 'portal-services--default')}
+				>
+					サービス一覧を見る<ArrowRightIcon />
+				</Button>
+			</div>
+		</section>
+
+		<!-- おすすめ情報一覧 -->
+		<div class="mt-10 flex flex-col gap-4" role="group" aria-labelledby="rec-list">
+			<div class="flex flex-wrap items-end justify-between gap-2">
+				<div>
+					<p class="pc-label">RECOMMEND</p>
+					<h2 id="rec-list" class="text-2xl font-black">おすすめ情報一覧</h2>
+				</div>
+				<Button variant="link" size="sm">すべて見る</Button>
+			</div>
+			<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+				{#each recommendations as r (r.title)}
+					<li>
+						<RecommendationCard
+							date={r.date}
+							title={r.title}
+							tone={r.tone}
+							image={r.image}
+							badge={false}
+						/>
+					</li>
+				{/each}
+			</ul>
+		</div>
+
 		{#if contractor}
 			<!-- ================= マイページ（コーポレート寄り・静か）================= -->
 			<section
-				class="flex flex-col gap-5 rounded-3xl bg-(--pc-beige-dark) p-5 md:p-8"
+				class="mt-10 flex flex-col gap-5 rounded-3xl bg-(--pc-beige-dark) p-5 md:p-8"
 				aria-labelledby="zone-my"
 			>
 				<div>
@@ -303,27 +379,6 @@
 				</div>
 			</section>
 		{/if}
-
-		<!-- おすすめ情報一覧 -->
-		<div class="flex flex-col gap-4" role="group" aria-labelledby="rec-list">
-			<div class="flex flex-wrap items-center justify-between gap-2">
-				<h3 id="rec-list" class="text-lg font-black">おすすめ情報一覧</h3>
-				<Button variant="link" size="sm">すべて見る</Button>
-			</div>
-			<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-				{#each recommendations as r (r.title)}
-					<li>
-						<RecommendationCard
-							date={r.date}
-							title={r.title}
-							tone={r.tone}
-							image={r.image}
-							badge={false}
-						/>
-					</li>
-				{/each}
-			</ul>
-		</div>
 	</section>
 
 	<!-- サービスから探す（4列の格子）。いったん、一番下に置く -->
@@ -332,12 +387,12 @@
 			<li>
 				<a
 					href="#main"
-					class="group/f flex h-full flex-col items-center gap-3 rounded-3xl border border-(--pc-line) bg-white p-5 text-center transition-colors hover:bg-(--pc-beige-dark)"
+					class="group/f flex h-full flex-col items-center gap-2 rounded-3xl border border-(--pc-line) bg-white px-4 py-3 text-center transition-colors hover:bg-(--pc-beige-dark)"
 				>
 					<span
-						class="flex size-14 items-center justify-center rounded-full bg-(--pc-yellow) text-black"
+						class="flex size-10 items-center justify-center rounded-full bg-(--pc-beige-dark) text-black group-hover/f:bg-white"
 					>
-						<f.icon class="size-7" strokeWidth={2.5} />
+						<f.icon class="size-5" strokeWidth={1.5} />
 					</span>
 					<span class="text-sm font-bold">{f.title}</span>
 				</a>

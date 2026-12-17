@@ -255,7 +255,7 @@ html:not(.dark) .portal-c .bg-neutral-900 .text-primary {
 
 /* ヘッダー: ダーク補助02のブラウン地。社名はオレンジ、ほかは白文字・白アイコン */
 .portal-c .pc-header {
-	background: #401a09;
+	background: #31241e;
 	color: #fff;
 }
 .portal-c .pc-header *:not(img) {
@@ -286,4 +286,45 @@ html:not(.dark) .portal-c .bg-neutral-900 .text-primary {
 	width: 28px;
 	height: 3px;
 	background: var(--pc-orange);
+}
+
+/* サービス一覧の下の帯 */
+.portal-c .pc-banner {
+	display: grid;
+	grid-template-columns: 1fr;
+	overflow: hidden;
+	border: 1px solid var(--pc-line);
+	border-radius: 24px;
+	background: #fff;
+}
+@media (min-width: 768px) {
+	.portal-c .pc-banner {
+		grid-template-columns: 1.3fr 1fr;
+	}
+}
+.portal-c .pc-banner__text {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 24px 28px;
+	border-left: 8px solid var(--pc-orange);
+}
+@media (min-width: 768px) {
+	.portal-c .pc-banner__text {
+		padding: 40px;
+	}
+}
+.portal-c .pc-banner__media {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	background: var(--pc-dark);
+}
+.portal-c .pc-banner__img {
+	width: 224px;
+	height: 224px;
+	max-width: 100%;
+	object-fit: contain;
+	border-radius: 16px;
 }

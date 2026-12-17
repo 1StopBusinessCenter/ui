@@ -21,6 +21,8 @@
 	import LanguagesIcon from '@lucide/svelte/icons/languages';
 	import type { Component, Snippet } from 'svelte';
 	import './portal-c.css';
+	import { pinned } from './pinned.js';
+	import { go } from './nav.js';
 
 	/**
 	 * 会員ポータル共通の枠（左メニュー＋上部バー）。
@@ -32,10 +34,10 @@
 		children
 	}: { current?: string; crumbs?: { label: string }[]; children?: Snippet } = $props();
 
-	type Item = { title: string; icon: Component; children?: string[] };
+	type Item = { title: string; icon: Component; children?: string[]; story?: string };
 	const portal: Item[] = [
-		{ title: 'ホーム', icon: HouseIcon },
-		{ title: 'サービス', icon: GridIcon },
+		{ title: 'ホーム', icon: HouseIcon, story: 'portal-home--default' },
+		{ title: 'サービス', icon: GridIcon, story: 'portal-services--default' },
 		{ title: 'お知らせ', icon: BellIcon },
 		{ title: '紹介リンク作成', icon: LinkIcon },
 		{ title: '契約者特典一覧', icon: GiftIcon },
@@ -109,8 +111,16 @@
 							{#each portal as item (item.title)}
 								<Sidebar.MenuItem>
 									<Sidebar.MenuButton isActive={item.title === current}>
-										<item.icon />
-										<span>{item.title}</span>
+										{#snippet child({ props })}
+											<a
+												{...props}
+												href={item.story ? `?path=/story/${item.story}` : '#main'}
+												onclick={item.story ? (e) => go(e, item.story!) : undefined}
+											>
+												<item.icon />
+												<span>{item.title}</span>
+											</a>
+										{/snippet}
 									</Sidebar.MenuButton>
 								</Sidebar.MenuItem>
 							{/each}
@@ -163,6 +173,28 @@
 						</Sidebar.Menu>
 					</Sidebar.GroupContent>
 				</Sidebar.Group>
+				<!-- ピン留めしたサービス: 増えても場所を取らないよう、間隔を詰め、色つきの面にまとめる -->
+				<Sidebar.Group
+					class="mx-2 mt-2 mb-2 w-auto rounded-[10px] bg-[#fff1dc] p-2 group-data-[collapsible=icon]:mx-0 group-data-[collapsible=icon]:bg-transparent"
+				>
+					<Sidebar.GroupLabel class="font-bold text-[#a84708]"
+						>ピン留めしたサービス</Sidebar.GroupLabel
+					>
+					<Sidebar.GroupContent>
+						<Sidebar.Menu class="max-h-60 gap-0.5! overflow-x-hidden overflow-y-auto">
+							{#each pinned as item (item.title)}
+								<Sidebar.MenuItem>
+									<Sidebar.MenuButton
+										class="group/pin h-8 font-medium! hover:bg-white [&>*]:motion-safe:transition-transform [&>*]:motion-safe:group-hover/pin:translate-x-1"
+									>
+										<item.icon class="transition-colors group-hover/pin:text-[#c0540a]" />
+										<span>{item.title}</span>
+									</Sidebar.MenuButton>
+								</Sidebar.MenuItem>
+							{/each}
+						</Sidebar.Menu>
+					</Sidebar.GroupContent>
+				</Sidebar.Group>
 			</Sidebar.Content>
 			<Sidebar.Footer>
 				<Sidebar.Menu>
@@ -186,7 +218,7 @@
 		</Sidebar.Root>
 
 		<Sidebar.Inset class="min-w-0">
-			<main id="main" class="mx-auto flex w-full max-w-5xl flex-col gap-6 p-4 md:p-6">
+			<main id="main" class="mx-auto flex w-full max-w-[1600px] flex-col gap-6 p-4 md:p-6">
 				{@render children?.()}
 			</main>
 		</Sidebar.Inset>
