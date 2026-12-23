@@ -114,7 +114,7 @@
 				name: ['ワンストップ', 'AIボット'],
 				tagline: ['あなたの仕事に、', 'AIアシスタントを。']
 			},
-			date: '12月24日 公開予定',
+			date: '',
 			text: 'ワンストップビジネスセンターの会員向けに、業務を手伝うAIボットを順次お届けします。',
 			cta: '公開予定のアプリを見る',
 			card: '#0c0c0c',
@@ -192,9 +192,11 @@
 									{:else}
 										<h3 class="text-[22px] leading-snug font-black md:text-[26px]">{sl.title}</h3>
 									{/if}
-									<p class="text-sm leading-relaxed font-bold {sl.dark ? 'text-[#d6d6d6]' : ''}">
+									{#if sl.date}
+										<p class="text-sm leading-relaxed font-bold {sl.dark ? 'text-[#d6d6d6]' : ''}">
 										{sl.date}
 									</p>
+									{/if}
 									<p class="text-sm leading-relaxed {sl.dark ? 'text-[#d6d6d6]' : ''}">{sl.text}</p>
 									{#if sl.gift}
 										<div class="flex items-center gap-3">

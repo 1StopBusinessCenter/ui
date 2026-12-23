@@ -18,7 +18,6 @@
 			<p class="text-sm leading-relaxed text-muted-foreground">
 				調べものや資料の要約を、チャットで依頼。
 			</p>
-			<p class="text-sm font-black tabular-nums">2026年12月24日 公開予定</p>
 		</div>
 		<div class="pc-banner__media">
 			<img src="/robo00.png" alt="ワンストップAIボット（見本）" class="pc-banner__img" />

@@ -59,8 +59,7 @@ export const comingSoon: Service[] = [
 	{
 		title: 'ワンストップAIボット',
 		text: '専用環境で動くAIチャットボットを利用できます。',
-		icon: BotIcon,
-		release: '2026/12/24'
+		icon: BotIcon
 	},
 	{
 		title: '1SBC SignKit',
