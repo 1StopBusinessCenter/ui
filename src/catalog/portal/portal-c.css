@@ -116,7 +116,7 @@ html:not(.dark) .portal-c .bg-neutral-900 .text-primary {
 	border-color: var(--pc-yellow);
 	color: #000;
 }
-/* ダーク地のスライド（1SBC Bots）。黒地、オレンジの光と同心円。コンテンツは前面に出す */
+/* ダーク地のスライド（ワンストップAIボット）。黒地、オレンジの光と同心円。コンテンツは前面に出す */
 .portal-c .pc-slide--dark {
 	position: relative;
 	isolation: isolate;

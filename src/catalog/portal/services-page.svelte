@@ -9,7 +9,7 @@
 	<section class="pc-banner" aria-label="新サービスのご案内">
 		<div class="pc-banner__text">
 			<p class="flex flex-wrap items-center gap-2 text-sm font-black">
-				<span class="text-[#c0540a]">1SBC</span> 1SBC Bots
+				<span class="text-[#c0540a]">ワンストップAIボット</span>
 				<span class="pc-chip pc-chip--yellow pc-chip--sm">近日公開</span>
 			</p>
 			<p class="text-3xl leading-snug font-black md:text-4xl">
@@ -21,7 +21,7 @@
 			<p class="text-sm font-black tabular-nums">2026年12月24日 公開予定</p>
 		</div>
 		<div class="pc-banner__media">
-			<img src="/robo00.png" alt="1SBC Bots（見本）" class="pc-banner__img" />
+			<img src="/robo00.png" alt="ワンストップAIボット（見本）" class="pc-banner__img" />
 		</div>
 	</section>
 

@@ -64,7 +64,7 @@
 		};
 	});
 
-	/** スライドショー（左=文、右=画像。画像は仮置き。Botsだけ公式キャラの画像） */
+	/** スライドショー（左=文、右=画像。画像は仮置き。Botsだけ公式キャラの画像。Bots＝ワンストップAIボット） */
 	const slides = [
 		{
 			chip: 'pc-chip--yellow',
@@ -75,7 +75,6 @@
 			cta: '詳細を見る',
 			card: '#e6f1fb',
 			dark: false,
-			accent: '',
 			bg: 'transparent',
 			fg: '#000',
 			big: '0',
@@ -95,7 +94,6 @@
 			cta: '紹介リンクを作る',
 			card: '#fffbd1',
 			dark: false,
-			accent: '',
 			bg: 'transparent',
 			fg: '#000',
 			big: '',
@@ -109,20 +107,25 @@
 		{
 			chip: 'pc-chip--on-dark',
 			label: 'NEW',
-			title: '第1弾は、1SBC Bots。あなたの仕事に、AIアシスタントを。',
+			title: '第1弾は、ワンストップAIボット。あなたの仕事に、AIアシスタントを。',
+			// サービス紹介の文字組み。区切りは、狭い幅で折り返してよい位置
+			product: {
+				lead: '第1弾は、',
+				name: ['ワンストップ', 'AIボット'],
+				tagline: ['あなたの仕事に、', 'AIアシスタントを。']
+			},
 			date: '12月24日 公開予定',
 			text: 'ワンストップビジネスセンターの会員向けに、業務を手伝うAIボットを順次お届けします。',
 			cta: '公開予定のアプリを見る',
 			card: '#0c0c0c',
 			dark: true,
-			accent: 'あなたの仕事に、AIアシスタントを。',
 			bg: 'transparent',
 			fg: '#fff',
 			big: '',
 			unit: '',
 			cap: '',
 			image: '/robo00.png',
-			alt: '1SBC Bots（見本）',
+			alt: 'ワンストップAIボット（見本）',
 			fit: 'contain',
 			gift: ''
 		}
@@ -171,11 +174,24 @@
 							>
 								<div class="flex flex-col items-start gap-4">
 									<span class="pc-chip {sl.chip}">{sl.label}</span>
-									<h3 class="text-[22px] leading-snug font-black md:text-[26px]">
-										{#if sl.accent}{sl.title.replace(sl.accent, '')}<span class="text-(--pc-orange)"
-												>{sl.accent}</span
-											>{:else}{sl.title}{/if}
-									</h3>
+									{#if sl.product}
+										<h3 class="flex flex-col font-black">
+											<span class="text-sm leading-snug md:text-base">{sl.product.lead}</span>
+											<span class="mt-1 text-[24px] leading-tight md:text-[34px]">
+												{#each sl.product.name as part (part)}<span class="inline-block">{part}</span
+													>{/each}
+											</span>
+											<span
+												class="mt-3 text-base leading-snug text-(--pc-orange) md:text-xl"
+											>
+												{#each sl.product.tagline as part (part)}<span class="inline-block"
+														>{part}</span
+													>{/each}
+											</span>
+										</h3>
+									{:else}
+										<h3 class="text-[22px] leading-snug font-black md:text-[26px]">{sl.title}</h3>
+									{/if}
 									<p class="text-sm leading-relaxed font-bold {sl.dark ? 'text-[#d6d6d6]' : ''}">
 										{sl.date}
 									</p>
