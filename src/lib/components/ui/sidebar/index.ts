@@ -1,3 +1,4 @@
+import AppShell, { type SidebarAppUser } from './sidebar-app-shell.svelte';
 import Content from './sidebar-content.svelte';
 import Footer from './sidebar-footer.svelte';
 import GroupAction from './sidebar-group-action.svelte';
@@ -24,6 +25,7 @@ import Root from './sidebar.svelte';
 import { useSidebar } from './context.svelte.js';
 
 export {
+	AppShell,
 	Content,
 	Footer,
 	Group,
@@ -48,6 +50,7 @@ export {
 	Separator,
 	//
 	Root as Sidebar,
+	AppShell as SidebarAppShell,
 	Content as SidebarContent,
 	Footer as SidebarFooter,
 	Group as SidebarGroup,
@@ -71,5 +74,6 @@ export {
 	Separator as SidebarSeparator,
 	Trigger as SidebarTrigger,
 	Trigger,
-	useSidebar
+	useSidebar,
+	type SidebarAppUser
 };
