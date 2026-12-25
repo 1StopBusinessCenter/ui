@@ -27,10 +27,14 @@ pnpm storybook      # デザイナーとの確認、4テーマのStories
 
 - [構成・API・依存関係](docs/architecture/library.md)
 - [1sbc.com / ERPへの導入](docs/development/integration.md)
-- [デザイナーとの協業](docs/design/collaboration.md)
+- [UI実装の流れ・デザイナーとの協業](docs/design/collaboration.md)
 - [テスト・画面差分](docs/development/testing.md)
 - [上流更新・配布](docs/development/maintenance.md)
 - [調査した公式資料](docs/architecture/research.md)
+
+## UI実装の流れ
+
+画面のデザイン案は各アプリリポジトリ (`1sbc.com` / `erp` 等) の Storybook で既存部品の variant / class 上書きとして作成します。採用された共通変更は本リポジトリのトークン・variant に反映してアプリへ取り込み、共通化しない例外的なデザインだけをアプリ側の個別 `class` 上書きとして残します。詳細は [UI実装の流れ・デザイナーとの協業](docs/design/collaboration.md) を参照してください。
 
 ```sh
 pnpm check && pnpm test
