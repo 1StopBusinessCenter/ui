@@ -1,5 +1,13 @@
 # @1sbc/ui
 
+## 1.2.0
+
+### Minor Changes
+
+- `Button` に高コントラスト向けの `variant="contrast"` と、ページ主役 CTA 向けの `size="xl"` を追加します。
+- `Badge` に `variant="accent"` / `variant="highlight"` / `variant="success"` と、サイズ指定 (`size="sm"` / `"default"` / `"lg"`) を追加します。
+- `Card` に影なし枠線の `variant="outline"` と柔らかい面の `variant="muted"` を追加します。
+
 ## 1.1.0
 
 ### Minor Changes
